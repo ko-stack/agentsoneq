@@ -82,20 +82,6 @@ agentsoneq dock                                # the board gets its own workspac
 
 The command has a short name too: `aoq` runs the same program (`aoq board`, `aoq claims`).
 
-### Or as a Herdr plugin only
-
-One line, no checkout:
-
-```sh
-herdr plugin install ko-stack/agentsoneq
-herdr plugin pane open --plugin agentsoneq --entrypoint board    # or bind the action agentsoneq.board to a key
-```
-
-This gives you the board and the project tree as Herdr panes and actions
-([binding them to keys](docs/REFERENCE.md#install)). Herdr keeps an installed plugin in a folder of its own
-whose path changes with every update, so the `agentsoneq` command, the tab bar line and the agent hooks
-below need the checkout above.
-
 Then add the counter to Herdr's tab bar in `~/.config/herdr/config.toml`. This one line is also what
 keeps the sidebar labels, notifications and the prompt queue alive:
 
@@ -122,6 +108,20 @@ groups, the sidebar rows, and how to use each view.
 
 Status detection is tuned for **Claude Code**. Other agents Herdr knows (Codex, Gemini, opencode, …)
 appear with Herdr's own state.
+
+### Or as a Herdr plugin only
+
+One line, no checkout:
+
+```sh
+herdr plugin install ko-stack/agentsoneq
+herdr plugin pane open --plugin agentsoneq --entrypoint board    # or bind the action agentsoneq.board to a key
+```
+
+This gives you the board and the project tree as Herdr panes and actions
+([binding them to keys](docs/REFERENCE.md#install)). Herdr keeps an installed plugin in a folder of its own
+whose path changes with every update, so the `agentsoneq` command, the tab bar line and the agent hooks
+need the checkout above.
 
 ## Documentation
 
