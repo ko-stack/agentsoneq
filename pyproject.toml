@@ -7,7 +7,7 @@ name = "agentsoneq"
 version = "1.0.0"
 description = "Several coding agents in one working copy, for Herdr: a board of who needs you, shared tasks, edits that do not collide"
 readme = "README.md"
-license = "MIT"
+license = "Apache-2.0"
 requires-python = ">=3.11"
 classifiers = [
   "Environment :: Console :: Curses",

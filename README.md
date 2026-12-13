@@ -133,6 +133,6 @@ python3 -W error -m unittest discover -s tests
 
 ## License
 
-MIT. The table of theme colors comes from Herdr (Apache-2.0); see [NOTICE](NOTICE).
+Apache-2.0, see [LICENSE](LICENSE), the same license as Herdr. The table of theme colors comes from Herdr; see [NOTICE](NOTICE).
 
 Written with [Claude Code](https://claude.com/claude-code), directed, tested and used daily by the author.
