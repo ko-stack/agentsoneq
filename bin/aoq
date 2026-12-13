@@ -1,0 +1,3 @@
+#!/bin/sh
+# The short name of agentsoneq.
+exec "$(dirname "$0")/agentsoneq" "$@"

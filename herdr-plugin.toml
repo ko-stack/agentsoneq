@@ -1,0 +1,34 @@
+id = "agentsoneq"
+name = "AgentsOneQ"
+version = "1.0.0"
+min_herdr_version = "0.9.5"
+description = "Several agents in one working copy: a board of who needs you, shared tasks and edits that do not collide, plus each project's files"
+platforms = ["linux", "macos"]
+
+# Board as a popup over the current layout.
+[[panes]]
+id = "board"
+title = "Agent board"
+placement = "popup"
+width = "95%"
+height = "90%"
+command = ["sh", "bin/agentsoneq", "board"]
+
+# Project tree that stays open beside your panes.
+[[panes]]
+id = "tree"
+title = "Projects"
+placement = "split"
+command = ["sh", "bin/agentsoneq", "tree", "--stay"]
+
+[[actions]]
+id = "board"
+title = "Open agent board"
+contexts = ["workspace"]
+command = ["sh", "bin/open-pane", "board"]
+
+[[actions]]
+id = "tree"
+title = "Open project tree"
+contexts = ["workspace"]
+command = ["sh", "bin/open-pane", "tree"]

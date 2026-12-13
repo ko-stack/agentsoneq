@@ -1,0 +1,82 @@
+# agentsoneq configuration. Location: ~/.config/agentsoneq/config.toml
+# (or the path in AGENTSONEQ_CONFIG). Every key is optional.
+
+# refresh_seconds = 4
+# default_icon = "▫️"
+# herdr_bin = ""      # found on PATH, in HERDR_BIN_PATH or the usual install places
+
+# show_hidden = false
+# open_with = "split"   # split (next to the focused pane) | tab | system (macOS open / xdg-open)
+# editor = ""           # empty: $VISUAL, then $EDITOR, then vi
+
+[notify]
+# Sent by `agentsoneq bar` (the tab-bar command), so they work while the board is closed.
+# enabled = true
+# on = ["attention", "done"]   # attention: an agent needs you; done: working -> done
+# method = "herdr"             # herdr (in-app toast) | system (desktop notification) | both
+# sound = false                # Herdr plays its own sounds on agent state changes
+# badge = false                # macOS: a Dock icon of its own whose badge is the number of agents under NEEDS YOU
+# badge_dir = ""               # the folder a click on that icon starts Herdr in when no terminal shows it; empty: home
+# badge_profile = ""           # Apple's Terminal: the profile of that window, e.g. "Pro"; empty: the one Terminal starts with
+
+[ask]
+# A question an agent puts on its card can name a default: agentsoneq ask ... --default "..." --after 2h.
+# With no answer when the time is up, the agent is told to go ahead with it.
+# default_after = "2h"         # the wait when the agent names none: 40m, 2h, 1h30m
+# act_on_default = true        # false: the default is only shown on the card; the agent waits for you
+# enforce = false              # true: an agent whose turn ends with a question or an offer that is not on its
+#                              # card is sent back once, to write the question out for you or to end without one
+
+[conflicts]
+# enabled = true               # flag active agents that share a working directory
+
+[coordination]
+# Needs the agent hooks: agentsoneq hooks install
+# enabled = true
+# share_tasks = true        # tell an agent what the others in its project are working on
+# stale_writes = "merge"    # edit of a file another agent changed since this one read it:
+#                           #   merge = fit it to the new version, stop only if it cannot be applied
+#                           #   block = always ask to read again;  warn = only tell;  off
+# merge_margin_lines = 3
+# claims = "inform"         # inform | block | off: edit inside a path another agent announced
+# recent_minutes = 30
+# active_minutes = 60
+# claim_minutes = 60
+
+[agents]
+# default_kind = "claude"      # agent that the n key starts
+# name_tabs = true             # a tab Herdr only numbered ("1") is renamed to the skill its agent works under
+# "Change it with <edit_label>" in the Agents & skills view starts an agent with this first prompt:
+# edit_label = "a new agent"
+# edit_prompt = "Update the agent definition in {path} ({name}). {request}"
+
+[dock]
+# The board's own workspace (agentsoneq dock).
+# label = "BOARD"
+# marker = "◆"     # fills the $aoq_dock sidebar token on that workspace only
+# rule = "──────────────────────"   # fills $aoq_rule there: a divider under the board's row
+
+[theme]
+# Colors are taken from Herdr's theme; nothing here sets one. See "Colors follow Herdr's theme" in docs/REFERENCE.md.
+# sync_sidebar = false   # true: keep the fg of the $aoq_* sidebar tokens in Herdr's config in step with its theme
+# exact_colors = true    # false: the nearest of the terminal's 256 colors instead of the theme's exact ones
+# appearance = "dark"    # dark | light: which theme to follow when Herdr has auto_switch = true
+# herdr_config = ""      # Herdr's config.toml; empty: ~/.config/herdr/config.toml
+
+[vcs]
+# enabled = true               # git status marks on files in the tree
+
+[detect]
+# Screen patterns that mean the agent waits for a decision (defaults match Claude Code).
+# dialog_patterns = ["Esc to cancel", "Enter to select", "Do you want to"]
+# An agent that ends its turn with a question goes to NEEDS YOU, not DONE.
+# The default looks for a question mark in the last lines of its message; add words if you like.
+# question_patterns = ["\\?(?=\\s|$)", "\\b(reply|choose|confirm)\\b"]
+# The same for a turn that ends with an offer or a proposal and no question mark ("If you want, I can ...").
+# English by default: list the phrases of your agents' language here. offer_patterns = [] turns it off.
+# offer_patterns = ["\\bif you (want|like|prefer)\\b", "\\blet me know\\b"]
+# question_lines = 8
+# Patterns that mean the agent is idle at its prompt while a background job still runs.
+# background_patterns = ["still running"]
+# Substrings of child-process command lines that mark a running agent shell command.
+# background_process_markers = ["shell-snapshots/snapshot-"]

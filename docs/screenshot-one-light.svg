@@ -1,0 +1,354 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1442" height="734" viewBox="0 0 1442 734" font-family="Menlo, DejaVu Sans Mono, Consolas, monospace" font-size="14">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="6"/><feComponentTransfer><feFuncA type="linear" slope="0.35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="win"><rect width="1394" height="686" rx="10"/></clipPath></defs>
+<g transform="translate(24,24)">
+<rect width="1394" height="686" rx="10" fill="#fafafa" stroke="#00000026" filter="url(#shadow)"/>
+<g clip-path="url(#win)">
+<rect width="1394" height="30" fill="#e8e8e8"/>
+<circle cx="20" cy="15.0" r="6" fill="#ff5f57"/>
+<circle cx="40" cy="15.0" r="6" fill="#febc2e"/>
+<circle cx="60" cy="15.0" r="6" fill="#28c840"/>
+<text x="697.0" y="19.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#383a42" opacity="0.7">herdr</text>
+<g transform="translate(10,30)">
+<rect x="227.61" y="0" width="25.79" height="19" fill="#4078f2"/>
+<text x="8.43" y="13.68" fill="#686b77" font-weight="bold">spaces</text>
+<text x="236.04" y="13.68" fill="#fafafa" font-weight="bold">1</text>
+<text x="261.33" y="13.68" fill="#686b77">+</text>
+<text x="1020.03" y="13.68" fill="#686b77">‼</text>
+<text x="1036.89" y="13.68" fill="#686b77">2</text>
+<text x="1053.75" y="13.68" fill="#686b77">NEED</text>
+<text x="1095.90" y="13.68" fill="#686b77">YOU</text>
+<text x="1129.62" y="13.68" fill="#686b77">·</text>
+<text x="1146.48" y="13.68" fill="#686b77">4</text>
+<text x="1163.34" y="13.68" fill="#686b77">working</text>
+<text x="1230.78" y="13.68" fill="#686b77">·</text>
+<text x="1247.64" y="13.68" fill="#686b77">3</text>
+<text x="1264.50" y="13.68" fill="#686b77">done</text>
+<text x="1323.51" y="13.68" fill="#686b77">16:43</text>
+<rect x="236.04" y="19" width="59.51" height="19" fill="#383a42"/>
+<text x="244.47" y="32.68" fill="#fafafa" font-weight="bold">Board</text>
+<text x="311.91" y="32.68" fill="#383a42" font-weight="bold">Projects</text>
+<text x="387.78" y="32.68" fill="#383a42" font-weight="bold">&amp;</text>
+<text x="404.64" y="32.68" fill="#383a42" font-weight="bold">files</text>
+<text x="472.08" y="32.68" fill="#383a42" font-weight="bold">Agents</text>
+<text x="531.09" y="32.68" fill="#383a42" font-weight="bold">&amp;</text>
+<text x="547.95" y="32.68" fill="#383a42" font-weight="bold">skills</text>
+<text x="623.82" y="32.68" fill="#383a42" font-weight="bold">Statistics</text>
+<text x="733.41" y="32.68" fill="#383a42" font-weight="bold">Help</text>
+<text x="809.28" y="32.68" fill="#383a42">+</text>
+<rect x="809.28" y="36" width="8.43" height="1" fill="#383a42"/>
+<text x="826.14" y="32.68" fill="#383a42">Open</text>
+<rect x="826.14" y="36" width="33.72" height="1" fill="#383a42"/>
+<text x="868.29" y="32.68" fill="#383a42">project</text>
+<rect x="868.29" y="36" width="59.01" height="1" fill="#383a42"/>
+<rect x="236.04" y="38" width="42.65" height="19" fill="#383a42"/>
+<circle cx="16.44" cy="47.50" r="7.03" fill="#986801"/><text x="16.44" y="51.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">A</text>
+<text x="33.72" y="51.68" fill="#986801" font-weight="bold">AGENTS</text>
+<text x="92.73" y="51.68" fill="#a0a1a7">·</text>
+<text x="109.59" y="51.68" fill="#383a42" font-weight="bold">QUEUE</text>
+<text x="244.47" y="51.68" fill="#fafafa" font-weight="bold">All</text>
+<text x="295.05" y="51.68" fill="#383a42">Backend</text>
+<rect x="295.05" y="55" width="59.01" height="1" fill="#383a42"/>
+<text x="379.35" y="51.68" fill="#383a42">Frontend</text>
+<rect x="379.35" y="55" width="67.44" height="1" fill="#383a42"/>
+<text x="472.08" y="51.68" fill="#383a42">Platform</text>
+<rect x="472.08" y="55" width="67.44" height="1" fill="#383a42"/>
+<circle cx="572.82" cy="47.50" r="7.03" fill="#4078f2"/><text x="572.82" y="51.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">A</text>
+<text x="590.10" y="51.68" fill="#4078f2">api</text>
+<rect x="590.10" y="55" width="25.29" height="1" fill="#4078f2"/>
+<circle cx="648.69" cy="47.50" r="7.03" fill="#50a14f"/><text x="648.69" y="51.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">J</text>
+<text x="665.97" y="51.68" fill="#50a14f">jobs</text>
+<rect x="665.97" y="55" width="33.72" height="1" fill="#50a14f"/>
+<circle cx="732.99" cy="47.50" r="7.03" fill="#a626a4"/><text x="732.99" y="51.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">W</text>
+<text x="750.27" y="51.68" fill="#a626a4">web</text>
+<rect x="750.27" y="55" width="25.29" height="1" fill="#a626a4"/>
+<circle cx="808.86" cy="47.50" r="7.03" fill="#c18401"/><text x="808.86" y="51.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">M</text>
+<text x="826.14" y="51.68" fill="#c18401">mobile</text>
+<rect x="826.14" y="55" width="50.58" height="1" fill="#c18401"/>
+<circle cx="910.02" cy="47.50" r="7.03" fill="#0184bc"/><text x="910.02" y="51.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">I</text>
+<text x="927.30" y="51.68" fill="#0184bc">infra</text>
+<rect x="927.30" y="55" width="42.15" height="1" fill="#0184bc"/>
+<circle cx="1002.75" cy="47.50" r="7.03" fill="#686b77"/><text x="1002.75" y="51.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">D</text>
+<text x="1020.03" y="51.68" fill="#686b77">docs</text>
+<rect x="1020.03" y="55" width="33.72" height="1" fill="#686b77"/>
+<rect x="227.61" y="57" width="118.52" height="19" fill="#e45649"/>
+<rect x="514.23" y="57" width="101.66" height="19" fill="#50a14f"/>
+<rect x="800.85" y="57" width="76.37" height="19" fill="#c18401"/>
+<rect x="1087.47" y="57" width="110.09" height="19" fill="#0184bc"/>
+<text x="25.29" y="70.68" fill="#e45649" font-weight="bold">2</text>
+<text x="42.15" y="70.68" fill="#a0a1a7">·</text>
+<text x="59.01" y="70.68" fill="#50a14f" font-weight="bold">4</text>
+<text x="75.87" y="70.68" fill="#a0a1a7">·</text>
+<text x="92.73" y="70.68" fill="#c18401" font-weight="bold">3</text>
+<text x="236.04" y="70.68" fill="#fafafa" font-weight="bold">NEEDS</text>
+<text x="286.62" y="70.68" fill="#fafafa" font-weight="bold">YOU</text>
+<text x="320.34" y="70.68" fill="#fafafa" font-weight="bold">—</text>
+<text x="337.20" y="70.68" fill="#fafafa" font-weight="bold">2</text>
+<text x="522.66" y="70.68" fill="#fafafa" font-weight="bold">WORKING</text>
+<text x="590.10" y="70.68" fill="#fafafa" font-weight="bold">—</text>
+<text x="606.96" y="70.68" fill="#fafafa" font-weight="bold">4</text>
+<text x="809.28" y="70.68" fill="#fafafa" font-weight="bold">DONE</text>
+<text x="851.43" y="70.68" fill="#fafafa" font-weight="bold">—</text>
+<text x="868.29" y="70.68" fill="#fafafa" font-weight="bold">3</text>
+<text x="1095.90" y="70.68" fill="#fafafa" font-weight="bold">PROGRAMS</text>
+<text x="1171.77" y="70.68" fill="#fafafa" font-weight="bold">—</text>
+<text x="1188.63" y="70.68" fill="#fafafa" font-weight="bold">2</text>
+<text x="25.29" y="89.68" fill="#a0a1a7">───────────────</text>
+<text x="227.61" y="108.68" fill="#a626a4" font-weight="bold">▌</text>
+<circle cx="244.05" cy="104.50" r="7.03" fill="#a626a4"/><text x="244.05" y="108.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">W</text>
+<text x="261.33" y="108.68" fill="#a626a4" font-weight="bold">web</text>
+<text x="295.05" y="108.68" fill="#a626a4" font-weight="bold">·</text>
+<text x="311.91" y="108.68" fill="#a626a4" font-weight="bold">checkout-form</text>
+<text x="429.93" y="108.68" fill="#a626a4" font-weight="bold">·</text>
+<text x="446.79" y="108.68" fill="#a626a4" font-weight="bold">design</text>
+<circle cx="539.10" cy="104.50" r="7.03" fill="#4078f2"/><text x="539.10" y="108.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">A</text>
+<text x="556.38" y="108.68" fill="#4078f2" font-weight="bold">api</text>
+<text x="590.10" y="108.68" fill="#4078f2" font-weight="bold">·</text>
+<text x="606.96" y="108.68" fill="#4078f2" font-weight="bold">auth-refactor</text>
+<circle cx="834.15" cy="104.50" r="7.03" fill="#4078f2"/><text x="834.15" y="108.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">A</text>
+<text x="851.43" y="108.68" fill="#4078f2" font-weight="bold">api</text>
+<text x="885.15" y="108.68" fill="#4078f2" font-weight="bold">·</text>
+<text x="902.01" y="108.68" fill="#4078f2" font-weight="bold">api-docs</text>
+<text x="977.88" y="108.68" fill="#4078f2" font-weight="bold">·</text>
+<text x="994.74" y="108.68" fill="#4078f2" font-weight="bold">writer</text>
+<circle cx="1129.20" cy="104.50" r="7.03" fill="#4078f2"/><text x="1129.20" y="108.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">A</text>
+<text x="1146.48" y="108.68" fill="#4078f2" font-weight="bold">api</text>
+<text x="1180.20" y="108.68" fill="#4078f2" font-weight="bold">·</text>
+<text x="1197.06" y="108.68" fill="#4078f2" font-weight="bold">pytest</text>
+<text x="1256.07" y="108.68" fill="#4078f2" font-weight="bold">tests/api</text>
+<text x="1340.37" y="108.68" fill="#4078f2" font-weight="bold">-x</text>
+<circle cx="16.44" cy="123.50" r="7.03" fill="#4078f2"/><text x="16.44" y="127.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">A</text>
+<text x="33.72" y="127.68" fill="#4078f2" font-weight="bold">api</text>
+<text x="261.33" y="127.68" fill="#383a42">last</text>
+<text x="303.48" y="127.68" fill="#383a42">active</text>
+<text x="362.49" y="127.68" fill="#383a42">1</text>
+<text x="379.35" y="127.68" fill="#383a42">min</text>
+<text x="413.07" y="127.68" fill="#383a42">ago</text>
+<text x="547.95" y="127.68" fill="#383a42">!</text>
+<text x="564.81" y="127.68" fill="#383a42">same</text>
+<text x="606.96" y="127.68" fill="#383a42">file:</text>
+<text x="657.54" y="127.68" fill="#383a42">session.py</text>
+<text x="750.27" y="127.68" fill="#383a42">↔</text>
+<text x="767.13" y="127.68" fill="#383a42">rat</text>
+<text x="834.57" y="127.68" fill="#383a42">done</text>
+<text x="876.72" y="127.68" fill="#383a42">21</text>
+<text x="902.01" y="127.68" fill="#383a42">min</text>
+<text x="935.73" y="127.68" fill="#383a42">ago</text>
+<text x="25.29" y="146.68" fill="#383a42">Backend</text>
+<text x="92.73" y="146.68" fill="#a0a1a7">·</text>
+<text x="109.59" y="146.68" fill="#50a14f" font-weight="bold">2</text>
+<text x="126.45" y="146.68" fill="#a0a1a7">·</text>
+<text x="143.31" y="146.68" fill="#c18401" font-weight="bold">1</text>
+<text x="252.90" y="146.68" fill="#383a42" opacity="0.6">The</text>
+<text x="286.62" y="146.68" fill="#383a42" opacity="0.6">form</text>
+<text x="328.77" y="146.68" fill="#383a42" opacity="0.6">validates</text>
+<text x="413.07" y="146.68" fill="#383a42" opacity="0.6">on</text>
+<text x="438.36" y="146.68" fill="#383a42" opacity="0.6">blur</text>
+<text x="480.51" y="146.68" fill="#383a42" opacity="0.6">now</text>
+<text x="539.52" y="146.68" fill="#383a42" opacity="0.6">Edit</text>
+<text x="826.14" y="146.68" fill="#383a42" opacity="0.6">Regenerated</text>
+<text x="927.30" y="146.68" fill="#383a42" opacity="0.6">the</text>
+<text x="961.02" y="146.68" fill="#383a42" opacity="0.6">reference;</text>
+<text x="1053.75" y="146.68" fill="#383a42" opacity="0.6">3</text>
+<text x="1070.61" y="146.68" fill="#383a42" opacity="0.6">e</text>
+<text x="1112.76" y="146.68" fill="#383a42" opacity="0.6">CPU</text>
+<text x="1146.48" y="146.68" fill="#383a42" opacity="0.6">94%</text>
+<text x="1180.20" y="146.68" fill="#383a42" opacity="0.6">·</text>
+<text x="1197.06" y="146.68" fill="#383a42" opacity="0.6">6</text>
+<text x="1213.92" y="146.68" fill="#383a42" opacity="0.6">min</text>
+<text x="1247.64" y="146.68" fill="#383a42" opacity="0.6">·</text>
+<text x="1264.50" y="146.68" fill="#383a42" opacity="0.6">run</text>
+<text x="1298.22" y="146.68" fill="#383a42" opacity="0.6">by</text>
+<text x="1323.51" y="146.68" fill="#383a42" opacity="0.6">rate-</text>
+<circle cx="16.44" cy="161.50" r="7.03" fill="#50a14f"/><text x="16.44" y="165.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">J</text>
+<text x="33.72" y="165.68" fill="#50a14f" font-weight="bold">jobs</text>
+<text x="25.29" y="184.68" fill="#383a42">Backend</text>
+<text x="92.73" y="184.68" fill="#a0a1a7">·</text>
+<text x="109.59" y="184.68" fill="#50a14f" font-weight="bold">1</text>
+<circle cx="244.05" cy="180.50" r="7.03" fill="#a626a4"/><text x="244.05" y="184.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">W</text>
+<text x="261.33" y="184.68" fill="#a626a4" font-weight="bold">web</text>
+<text x="295.05" y="184.68" fill="#a626a4" font-weight="bold">·</text>
+<text x="311.91" y="184.68" fill="#a626a4" font-weight="bold">dark-mode</text>
+<circle cx="539.10" cy="180.50" r="7.03" fill="#4078f2"/><text x="539.10" y="184.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">A</text>
+<text x="556.38" y="184.68" fill="#4078f2" font-weight="bold">api</text>
+<text x="590.10" y="184.68" fill="#4078f2" font-weight="bold">·</text>
+<text x="606.96" y="184.68" fill="#4078f2" font-weight="bold">rate-limits</text>
+<text x="708.12" y="184.68" fill="#4078f2" font-weight="bold">·</text>
+<text x="724.98" y="184.68" fill="#4078f2" font-weight="bold">review</text>
+<circle cx="834.15" cy="180.50" r="7.03" fill="#c18401"/><text x="834.15" y="184.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">M</text>
+<text x="851.43" y="184.68" fill="#c18401" font-weight="bold">mobile</text>
+<text x="910.44" y="184.68" fill="#c18401" font-weight="bold">·</text>
+<text x="927.30" y="184.68" fill="#c18401" font-weight="bold">push-notify</text>
+<circle cx="1129.20" cy="180.50" r="7.03" fill="#50a14f"/><text x="1129.20" y="184.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">J</text>
+<text x="1146.48" y="184.68" fill="#50a14f" font-weight="bold">jobs</text>
+<text x="1188.63" y="184.68" fill="#50a14f" font-weight="bold">·</text>
+<text x="1205.49" y="184.68" fill="#50a14f" font-weight="bold">docker</text>
+<text x="1264.50" y="184.68" fill="#50a14f" font-weight="bold">compose</text>
+<text x="1331.94" y="184.68" fill="#50a14f" font-weight="bold">up</text>
+<text x="1357.23" y="184.68" fill="#50a14f" font-weight="bold">re</text>
+<circle cx="16.44" cy="199.50" r="7.03" fill="#a626a4"/><text x="16.44" y="203.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">W</text>
+<text x="33.72" y="203.68" fill="#a626a4" font-weight="bold">web</text>
+<text x="261.33" y="203.68" fill="#383a42">new,</text>
+<text x="303.48" y="203.68" fill="#383a42">not</text>
+<text x="337.20" y="203.68" fill="#383a42">seen</text>
+<text x="379.35" y="203.68" fill="#383a42">yet</text>
+<text x="413.07" y="203.68" fill="#383a42">·</text>
+<text x="429.93" y="203.68" fill="#383a42">↻</text>
+<text x="446.79" y="203.68" fill="#383a42">restart</text>
+<text x="547.95" y="203.68" fill="#383a42">locks</text>
+<text x="598.53" y="203.68" fill="#383a42">2</text>
+<text x="615.39" y="203.68" fill="#383a42">·</text>
+<text x="632.25" y="203.68" fill="#383a42">last</text>
+<text x="674.40" y="203.68" fill="#383a42">active</text>
+<text x="733.41" y="203.68" fill="#383a42">0</text>
+<text x="750.27" y="203.68" fill="#383a42">min</text>
+<text x="783.99" y="203.68" fill="#383a42">a</text>
+<text x="834.57" y="203.68" fill="#383a42">done</text>
+<text x="876.72" y="203.68" fill="#383a42">48</text>
+<text x="902.01" y="203.68" fill="#383a42">min</text>
+<text x="935.73" y="203.68" fill="#383a42">ago</text>
+<text x="25.29" y="222.68" fill="#383a42">Frontend</text>
+<text x="101.16" y="222.68" fill="#a0a1a7">·</text>
+<text x="118.02" y="222.68" fill="#e45649" font-weight="bold">2</text>
+<text x="252.90" y="222.68" fill="#383a42" opacity="0.6">Done:</text>
+<text x="303.48" y="222.68" fill="#383a42" opacity="0.6">every</text>
+<text x="354.06" y="222.68" fill="#383a42" opacity="0.6">color</text>
+<text x="404.64" y="222.68" fill="#383a42" opacity="0.6">now</text>
+<text x="438.36" y="222.68" fill="#383a42" opacity="0.6">comes</text>
+<text x="488.94" y="222.68" fill="#383a42" opacity="0.6">fr</text>
+<text x="539.52" y="222.68" fill="#383a42" opacity="0.6">Bash</text>
+<text x="826.14" y="222.68" fill="#383a42" opacity="0.6">Waiting</text>
+<text x="893.58" y="222.68" fill="#383a42" opacity="0.6">for</text>
+<text x="927.30" y="222.68" fill="#383a42" opacity="0.6">your</text>
+<text x="969.45" y="222.68" fill="#383a42" opacity="0.6">Apple</text>
+<text x="1020.03" y="222.68" fill="#383a42" opacity="0.6">develop</text>
+<text x="1112.76" y="222.68" fill="#383a42" opacity="0.6">CPU</text>
+<text x="1146.48" y="222.68" fill="#383a42" opacity="0.6">12%</text>
+<text x="1180.20" y="222.68" fill="#383a42" opacity="0.6">·</text>
+<text x="1197.06" y="222.68" fill="#383a42" opacity="0.6">1</text>
+<text x="1213.92" y="222.68" fill="#383a42" opacity="0.6">d</text>
+<text x="1230.78" y="222.68" fill="#383a42" opacity="0.6">2</text>
+<text x="1247.64" y="222.68" fill="#383a42" opacity="0.6">h</text>
+<text x="1264.50" y="222.68" fill="#383a42" opacity="0.6">·</text>
+<text x="1281.36" y="222.68" fill="#383a42" opacity="0.6">run</text>
+<text x="1315.08" y="222.68" fill="#383a42" opacity="0.6">by</text>
+<text x="1340.37" y="222.68" fill="#383a42" opacity="0.6">ret</text>
+<circle cx="16.44" cy="237.50" r="7.03" fill="#c18401"/><text x="16.44" y="241.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">M</text>
+<text x="33.72" y="241.68" fill="#c18401" font-weight="bold">mobile</text>
+<text x="25.29" y="260.68" fill="#383a42">Frontend</text>
+<text x="101.16" y="260.68" fill="#a0a1a7">·</text>
+<text x="118.02" y="260.68" fill="#c18401" font-weight="bold">1</text>
+<circle cx="530.67" cy="256.50" r="7.03" fill="#50a14f"/><text x="530.67" y="260.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">J</text>
+<text x="547.95" y="260.68" fill="#50a14f" font-weight="bold">jobs</text>
+<text x="590.10" y="260.68" fill="#50a14f" font-weight="bold">·</text>
+<text x="606.96" y="260.68" fill="#50a14f" font-weight="bold">retry-queue</text>
+<circle cx="825.72" cy="256.50" r="7.03" fill="#686b77"/><text x="825.72" y="260.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">D</text>
+<text x="843.00" y="260.68" fill="#686b77" font-weight="bold">docs</text>
+<text x="885.15" y="260.68" fill="#686b77" font-weight="bold">·</text>
+<text x="902.01" y="260.68" fill="#686b77" font-weight="bold">changelog</text>
+<circle cx="16.44" cy="275.50" r="7.03" fill="#0184bc"/><text x="16.44" y="279.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">I</text>
+<text x="33.72" y="279.68" fill="#0184bc" font-weight="bold">infra</text>
+<text x="547.95" y="279.68" fill="#383a42">last</text>
+<text x="590.10" y="279.68" fill="#383a42">active</text>
+<text x="649.11" y="279.68" fill="#383a42">4</text>
+<text x="665.97" y="279.68" fill="#383a42">min</text>
+<text x="699.69" y="279.68" fill="#383a42">ago</text>
+<text x="733.41" y="279.68" fill="#383a42">·</text>
+<text x="750.27" y="279.68" fill="#383a42">start</text>
+<text x="834.57" y="279.68" fill="#383a42">done</text>
+<text x="876.72" y="279.68" fill="#383a42">3</text>
+<text x="893.58" y="279.68" fill="#383a42">h</text>
+<text x="910.44" y="279.68" fill="#383a42">10</text>
+<text x="935.73" y="279.68" fill="#383a42">min</text>
+<text x="969.45" y="279.68" fill="#383a42">ago</text>
+<text x="25.29" y="298.68" fill="#383a42">Platform</text>
+<text x="101.16" y="298.68" fill="#a0a1a7">·</text>
+<text x="118.02" y="298.68" fill="#50a14f" font-weight="bold">1</text>
+<text x="539.52" y="298.68" fill="#383a42" opacity="0.6">Read</text>
+<text x="826.14" y="298.68" fill="#383a42" opacity="0.6">Drafted</text>
+<text x="893.58" y="298.68" fill="#383a42" opacity="0.6">the</text>
+<text x="927.30" y="298.68" fill="#383a42" opacity="0.6">2.4</text>
+<text x="961.02" y="298.68" fill="#383a42" opacity="0.6">release</text>
+<text x="1028.46" y="298.68" fill="#383a42" opacity="0.6">notes</text>
+<circle cx="16.44" cy="313.50" r="7.03" fill="#686b77"/><text x="16.44" y="317.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">D</text>
+<text x="33.72" y="317.68" fill="#686b77" font-weight="bold">docs</text>
+<text x="25.29" y="336.68" fill="#383a42">Platform</text>
+<text x="101.16" y="336.68" fill="#a0a1a7">·</text>
+<text x="118.02" y="336.68" fill="#c18401" font-weight="bold">1</text>
+<circle cx="530.67" cy="332.50" r="7.03" fill="#0184bc"/><text x="530.67" y="336.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">I</text>
+<text x="547.95" y="336.68" fill="#0184bc" font-weight="bold">infra</text>
+<text x="598.53" y="336.68" fill="#0184bc" font-weight="bold">·</text>
+<text x="615.39" y="336.68" fill="#0184bc" font-weight="bold">ci-cache</text>
+<text x="547.95" y="355.68" fill="#383a42">»</text>
+<text x="564.81" y="355.68" fill="#383a42">1</text>
+<text x="581.67" y="355.68" fill="#383a42">queued</text>
+<text x="640.68" y="355.68" fill="#383a42">·</text>
+<text x="657.54" y="355.68" fill="#383a42">overdue</text>
+<text x="724.98" y="355.68" fill="#383a42">3</text>
+<text x="741.84" y="355.68" fill="#383a42">min</text>
+<text x="775.56" y="355.68" fill="#383a42">·</text>
+<text x="8.43" y="374.68" fill="#686b77">new</text>
+<text x="177.03" y="374.68" fill="#686b77">menu</text>
+<text x="539.52" y="374.68" fill="#383a42" opacity="0.6">Bash</text>
+<text x="0.00" y="393.68" fill="#a0a1a7">──────────────────────────</text>
+<text x="8.43" y="412.68" fill="#686b77" font-weight="bold">agents</text>
+<text x="143.31" y="412.68" fill="#686b77" font-weight="bold">priority</text>
+<circle cx="16.44" cy="446.50" r="7.03" fill="#a626a4"/><text x="16.44" y="450.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">W</text>
+<text x="33.72" y="450.68" fill="#a626a4" font-weight="bold">design</text>
+<text x="25.29" y="469.68" fill="#383a42">checkout-form</text>
+<text x="25.29" y="488.68" fill="#e45649" font-weight="bold">asked</text>
+<text x="75.87" y="488.68" fill="#e45649" font-weight="bold">you</text>
+<text x="109.59" y="488.68" fill="#e45649" font-weight="bold">a</text>
+<text x="126.45" y="488.68" fill="#e45649" font-weight="bold">question</text>
+<text x="25.29" y="507.68" fill="#a0a1a7">The</text>
+<text x="59.01" y="507.68" fill="#a0a1a7">form</text>
+<text x="101.16" y="507.68" fill="#a0a1a7">validates</text>
+<text x="185.46" y="507.68" fill="#a0a1a7">on…</text>
+<circle cx="16.44" cy="522.50" r="7.03" fill="#4078f2"/><text x="16.44" y="526.40" text-anchor="middle" font-size="11" font-weight="bold" font-family="Helvetica, Arial, sans-serif" fill="#fafafa">A</text>
+<text x="33.72" y="526.68" fill="#4078f2" font-weight="bold">claude</text>
+<text x="25.29" y="545.68" fill="#383a42">auth-refactor</text>
+<text x="25.29" y="564.68" fill="#50a14f" font-weight="bold">working</text>
+<text x="92.73" y="564.68" fill="#50a14f" font-weight="bold">·</text>
+<text x="109.59" y="564.68" fill="#50a14f" font-weight="bold">~25</text>
+<text x="143.31" y="564.68" fill="#50a14f" font-weight="bold">min</text>
+<text x="177.03" y="564.68" fill="#50a14f" font-weight="bold">left</text>
+<text x="25.29" y="583.68" fill="#a0a1a7">Moving</text>
+<text x="84.30" y="583.68" fill="#a0a1a7">token</text>
+<text x="134.88" y="583.68" fill="#a0a1a7">refresh</text>
+<text x="202.32" y="583.68" fill="#a0a1a7">…</text>
+<text x="236.04" y="640.68" fill="#383a42" opacity="0.6">Enter</text>
+<text x="286.62" y="640.68" fill="#383a42" opacity="0.6">open</text>
+<text x="328.77" y="640.68" fill="#383a42" opacity="0.6">·</text>
+<text x="345.63" y="640.68" fill="#383a42" opacity="0.6">i</text>
+<text x="362.49" y="640.68" fill="#383a42" opacity="0.6">agent</text>
+<text x="413.07" y="640.68" fill="#383a42" opacity="0.6">info</text>
+<text x="455.22" y="640.68" fill="#383a42" opacity="0.6">·</text>
+<text x="472.08" y="640.68" fill="#383a42" opacity="0.6">a</text>
+<text x="488.94" y="640.68" fill="#383a42" opacity="0.6">answer</text>
+<text x="547.95" y="640.68" fill="#383a42" opacity="0.6">·</text>
+<text x="564.81" y="640.68" fill="#383a42" opacity="0.6">p</text>
+<text x="581.67" y="640.68" fill="#383a42" opacity="0.6">prompt</text>
+<text x="640.68" y="640.68" fill="#383a42" opacity="0.6">·</text>
+<text x="657.54" y="640.68" fill="#383a42" opacity="0.6">+</text>
+<text x="674.40" y="640.68" fill="#383a42" opacity="0.6">queue</text>
+<text x="724.98" y="640.68" fill="#383a42" opacity="0.6">·</text>
+<text x="741.84" y="640.68" fill="#383a42" opacity="0.6">n</text>
+<text x="758.70" y="640.68" fill="#383a42" opacity="0.6">new</text>
+<text x="792.42" y="640.68" fill="#383a42" opacity="0.6">agent</text>
+<text x="843.00" y="640.68" fill="#383a42" opacity="0.6">·</text>
+<text x="859.86" y="640.68" fill="#383a42" opacity="0.6">O</text>
+<text x="876.72" y="640.68" fill="#383a42" opacity="0.6">open</text>
+<text x="918.87" y="640.68" fill="#383a42" opacity="0.6">project</text>
+<text x="986.31" y="640.68" fill="#383a42" opacity="0.6">·</text>
+<text x="1003.17" y="640.68" fill="#383a42" opacity="0.6">v</text>
+<text x="1020.03" y="640.68" fill="#383a42" opacity="0.6">conversation</text>
+<text x="1129.62" y="640.68" fill="#383a42" opacity="0.6">·</text>
+<text x="1146.48" y="640.68" fill="#383a42" opacity="0.6">m</text>
+<text x="1163.34" y="640.68" fill="#383a42" opacity="0.6">mark</text>
+<text x="1205.49" y="640.68" fill="#383a42" opacity="0.6">·</text>
+<text x="1222.35" y="640.68" fill="#383a42" opacity="0.6">f</text>
+<text x="1239.21" y="640.68" fill="#383a42" opacity="0.6">filter</text>
+<text x="1298.22" y="640.68" fill="#383a42" opacity="0.6">·</text>
+<text x="1315.08" y="640.68" fill="#383a42" opacity="0.6">Tab</text>
+<text x="1348.80" y="640.68" fill="#383a42" opacity="0.6">ne</text>
+<rect x="223.39" y="0" width="1" height="646" fill="#383a42" opacity="0.5"/>
+</g></g></g></svg>

@@ -1,0 +1,138 @@
+# AgentsOneQ
+
+**Several coding agents, one working copy.** They know each other's tasks, their edits to the same
+file are fitted together instead of overwriting each other, and one board shows you who needs you.
+An add-on for [Herdr](https://herdr.dev).
+
+![AgentsOneQ in Herdr with a dark theme: the sidebar with projects and agents, and the board with its four columns](docs/screenshot-one-dark.png)
+
+![The same with a light theme](docs/screenshot-one-light.png)
+
+<sub>Colors follow your Herdr theme (here one-dark and one-light). Made-up agents. The board is the program's own output (`agentsoneq board --demo`); Herdr's sidebar
+and tab bar are drawn around it from the same data by `tools/screenshot.py`.</sub>
+
+## Why
+
+The usual way to keep agents out of each other's way is a git worktree per agent. That stops working
+when the project has large data files, long-running simulations, one database or one running server:
+things you cannot have five copies of. Then the agents share one folder, the commons, and need what
+people sharing a space need: to know what the others are doing, and not to trample each other's work.
+
+AgentsOneQ gives them that, and gives you the overview:
+
+- **Shared tasks.** Each agent's prompt becomes its task; a new prompt arrives with what the other
+  agents in the project are working on, so overlap is noticed before work starts.
+- **Edits that fit together.** When an agent edits a file another one changed since it last read it,
+  nothing is overwritten: the agent gets the other's change and task and builds on that version, and
+  the other agent is told. Nothing is locked.
+  [How it works and its limits](docs/REFERENCE.md#agents-sharing-files).
+- **One board of who needs you.**
+
+| NEEDS YOU | WORKING | DONE | PROGRAMS |
+|---|---|---|---|
+| a permission prompt or a question is waiting | busy, or waiting for its own build or simulation | finished its task, your turn | what is actually running because of your agents: tests, servers, long jobs, with CPU, run time and who started them |
+
+## What else you can do with it
+
+- **Answer without leaving the board.** Press `a` on a card: you see the agent's screen and your keys
+  go to its dialog. `p` sends a prompt, `+` queues one for when the agent is free.
+- **See what each agent has to work with**: its hooks, MCP servers, skills, subagents and
+  permissions, and a mark when it still runs with settings that have since changed.
+- **Know your agents**: per project, the subagents and skills it has, explained in plain words, with
+  a button to open the file or have an agent change it.
+- **See it in Herdr's own sidebar too**: each project with its color and counters, each agent with
+  the skill it runs under, its status in words and its last message. A counter sits in the tab bar.
+- **Browse projects and files**: group, project, tab, agent, and the project's files with preview,
+  git status and one key to open them in your editor.
+- **Let agents wait without burning time**: an agent leaves a watch (a file appears, a process ends,
+  a command succeeds) and stops; it is prompted when that happens. A finished agent you have not
+  looked at yet stands out, and an agent can put its question on its card.
+- **See how long it will take**: an agent can say when it expects to be done (`agentsoneq eta`),
+  and its card counts down: `~25 min left`, or `overdue 4 min`.
+- **Find out where the time goes**: how long agents worked and how long they sat waiting for you.
+- **See the count from any application** (macOS): a Dock icon with the number of agents that need you;
+  a click takes you to Herdr.
+
+It works with your agents as they are. For better feedback (questions on the card, estimates, waiting
+without polling) the agents have to report it themselves: paste the short block from
+[docs/agent-instructions.md](docs/agent-instructions.md) into their instructions.
+
+AgentsOneQ is an independent add-on, not part of Herdr and not affiliated with its authors.
+Everything runs on your machine. It reads what Herdr and your agents already write; it
+calls no model and sends nothing anywhere.
+
+## Try it in a minute
+
+No Herdr needed for a first look:
+
+```sh
+git clone https://github.com/ko-stack/agentsoneq
+cd agentsoneq
+bin/agentsoneq board --demo      # a made-up team; click the menu, press ? for keys, q to leave
+```
+
+## Install
+
+Needs Herdr 0.9.5+, Python 3.11+ (standard library only, nothing to install), macOS or Linux.
+
+```sh
+herdr plugin install ko-stack/agentsoneq        # or, from a checkout: herdr plugin link "$PWD"
+agentsoneq dock                                # the board gets its own workspace, first in the sidebar
+```
+
+The command has a short name too: `aoq` runs the same program (`aoq board`, `aoq claims`).
+
+Then add the counter to Herdr's tab bar in `~/.config/herdr/config.toml`. This one line is also what
+keeps the sidebar labels, notifications and the prompt queue alive:
+
+```toml
+[ui]
+tab_bar_right = [
+  { type = "command", command = "/path/to/agentsoneq/bin/agentsoneq bar", interval_seconds = 10, timeout_seconds = 10 },
+]
+```
+
+Then let your Claude Code agents report to the board themselves, and coordinate with each other. One command,
+for every project:
+
+```sh
+agentsoneq hooks install --user      # or, for one project only: cd your-project && agentsoneq hooks install
+```
+
+It adds hook entries to Claude Code's settings (a backup is written next to the file); restart running agents
+to pick them up. Without the hooks the board still works, reading each agent's screen, which is less reliable.
+An agent you start from the board gets the hooks for that run even if you installed nothing.
+
+That is a working setup. The [user guide](docs/GUIDE.md) continues from here: project colors and
+groups, the sidebar rows, and how to use each view.
+
+Status detection is tuned for **Claude Code**. Other agents Herdr knows (Codex, Gemini, opencode, …)
+appear with Herdr's own state.
+
+## Documentation
+
+| | |
+|---|---|
+| [User guide](docs/GUIDE.md) | setting up, a tour of the views, everyday use, troubleshooting |
+| [Reference](docs/REFERENCE.md) | every command, config option, key and sidebar token |
+| [Instructions for your agents](docs/agent-instructions.md) | a block to paste into your agents' instructions, for better feedback on the board |
+| [Architecture](ARCHITECTURE.md) | how it works inside, and what Herdr allows a program to do |
+| [AGENTS.md](AGENTS.md) | rules for a coding agent that changes this program |
+| [Changelog](CHANGELOG.md) | |
+
+## Make it yours
+
+The program is small (Python, no dependencies) and comes with instructions for coding agents:
+`AGENTS.md` and a skill in `.claude/skills/agentsoneq-dev`. Open the checkout in Herdr and ask your
+own agent for what you miss: "add a column for agents that are in review", "recognize my agent's
+permission dialog". It will know where things go and what not to break.
+
+```sh
+python3 -W error -m unittest discover -s tests
+```
+
+## License
+
+MIT. The table of theme colors comes from Herdr (Apache-2.0); see [NOTICE](NOTICE).
+
+Written with [Claude Code](https://claude.com/claude-code), directed, tested and used daily by the author.

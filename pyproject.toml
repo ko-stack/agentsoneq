@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentsoneq"
+version = "1.0.0"
+description = "Several coding agents in one working copy, for Herdr: a board of who needs you, shared tasks, edits that do not collide"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+classifiers = [
+  "Environment :: Console :: Curses",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+]
+
+[project.scripts]
+agentsoneq = "agentsoneq.__main__:main"
+aoq = "agentsoneq.__main__:main"
+
+[tool.setuptools]
+packages = ["agentsoneq"]
+
+[tool.setuptools.package-data]
+agentsoneq = ["config.example.toml"]
