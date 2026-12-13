@@ -2,7 +2,7 @@
 
 **Several coding agents, one working copy.** They know each other's tasks, their edits to the same
 file are fitted together instead of overwriting each other, and one board shows you who needs you.
-An add-on for [Herdr](https://herdr.dev).
+It runs in the terminal, as an add-on for [Herdr](https://herdr.dev): no web app, no server, no account.
 
 ![AgentsOneQ in Herdr with a dark theme: the sidebar with projects and agents, and the board with its four columns](docs/screenshot-one-dark.png)
 
