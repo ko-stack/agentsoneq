@@ -13,20 +13,24 @@ how it works inside, [ARCHITECTURE.md](../ARCHITECTURE.md).
 
 ## Install
 
-As a Herdr plugin:
+From a checkout, which gives you the plugin and the command:
+
+```sh
+git clone https://github.com/ko-stack/agentsoneq ~/agentsoneq
+herdr plugin link ~/agentsoneq
+export PATH="$HOME/agentsoneq/bin:$PATH"   # add this line to your shell config
+```
+
+The command is `agentsoneq`; `aoq` is its short name and runs the same program.
+
+Or as a Herdr plugin only:
 
 ```sh
 herdr plugin install ko-stack/agentsoneq
 ```
 
-or from a checkout:
-
-```sh
-git clone https://github.com/ko-stack/agentsoneq
-herdr plugin link "$PWD/agentsoneq"
-```
-
-The command is `agentsoneq`; `aoq` is its short name and runs the same program (`bin/aoq` in a checkout).
+That gives you the panes and actions below. Herdr keeps an installed plugin in a folder of its own whose
+path changes with every update, so the command, the tab bar counter and the agent hooks need the checkout.
 
 The plugin gives you two panes (`board` as a popup, `tree` as a split) and two actions
 (`agentsoneq.board`, `agentsoneq.tree`). Bind them in `~/.config/herdr/config.toml`:

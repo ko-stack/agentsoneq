@@ -12,8 +12,8 @@ A tour for someone who has just installed AgentsOneQ. Every option and key is in
 
 **Look first.** `agentsoneq board --demo` opens the program with a made-up team and needs no Herdr.
 
-**Install** as a Herdr plugin (`herdr plugin install ko-stack/agentsoneq`), or clone the repository and
-run `bin/agentsoneq` from it. `agentsoneq doctor` tells you whether Herdr, the config and the agent
+**Install**: clone the repository, link it as a Herdr plugin (`herdr plugin link <folder>`) and put its
+`bin/` on your PATH; the README has the four lines. `agentsoneq doctor` tells you whether Herdr, the config and the agent
 hooks were found.
 
 **Give the board a home.** `agentsoneq dock` creates a workspace named `BOARD` that runs the board

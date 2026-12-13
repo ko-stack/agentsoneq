@@ -74,11 +74,17 @@ bin/agentsoneq board --demo      # a made-up team; click the menu, press ? for k
 Needs Herdr 0.9.5+, Python 3.11+ (standard library only, nothing to install), macOS or Linux.
 
 ```sh
-herdr plugin install ko-stack/agentsoneq        # or, from a checkout: herdr plugin link "$PWD"
+git clone https://github.com/ko-stack/agentsoneq ~/agentsoneq
+herdr plugin link ~/agentsoneq                 # the board and the tree as Herdr panes and actions
+export PATH="$HOME/agentsoneq/bin:$PATH"       # the agentsoneq command; add this line to your shell config
 agentsoneq dock                                # the board gets its own workspace, first in the sidebar
 ```
 
 The command has a short name too: `aoq` runs the same program (`aoq board`, `aoq claims`).
+
+`herdr plugin install ko-stack/agentsoneq` works too and needs no checkout, but it gives you only the
+plugin's panes and actions: Herdr keeps the files in a folder of its own whose path changes with every
+update, so the `agentsoneq` command, the tab bar line and the agent hooks below need the checkout.
 
 Then add the counter to Herdr's tab bar in `~/.config/herdr/config.toml`. This one line is also what
 keeps the sidebar labels, notifications and the prompt queue alive:
@@ -86,7 +92,7 @@ keeps the sidebar labels, notifications and the prompt queue alive:
 ```toml
 [ui]
 tab_bar_right = [
-  { type = "command", command = "/path/to/agentsoneq/bin/agentsoneq bar", interval_seconds = 10, timeout_seconds = 10 },
+  { type = "command", command = "/home/you/agentsoneq/bin/agentsoneq bar", interval_seconds = 10, timeout_seconds = 10 },
 ]
 ```
 
