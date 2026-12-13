@@ -7,6 +7,3 @@ dist/
 .venv/
 # personal screenshots; the ones for the README are made by tools/screenshot.py into docs/
 /*.png
-# local shim for sessions started before the rename
-/bin/herdr-kanban
-/bin/herdr-commons
