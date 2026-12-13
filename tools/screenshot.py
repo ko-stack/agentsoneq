@@ -261,7 +261,7 @@ def main(names: list[str]) -> int:
         print("tmux is needed to run the board", file=sys.stderr)
         return 1
     (ROOT / "docs").mkdir(exist_ok=True)
-    for name in names or ["one-dark", "one-light"]:
+    for name in names or ["one-dark"]:
         _, colors = theme.palette(f'[theme]\nname = "{name}"')
         # tmux reports palette numbers; the board redefined these to the theme's exact colors (app.apply_theme)
         r = theme.roles(colors)

@@ -6,9 +6,7 @@ An add-on for [Herdr](https://herdr.dev).
 
 ![AgentsOneQ in Herdr with a dark theme: the sidebar with projects and agents, and the board with its four columns](docs/screenshot-one-dark.png)
 
-![The same with a light theme](docs/screenshot-one-light.png)
-
-<sub>Colors follow your Herdr theme (here one-dark and one-light). Made-up agents. The board is the program's own output (`agentsoneq board --demo`); Herdr's sidebar
+<sub>Colors follow your Herdr theme (here one-dark). Made-up agents. The board is the program's own output (`agentsoneq board --demo`); Herdr's sidebar
 and tab bar are drawn around it from the same data by `tools/screenshot.py`.</sub>
 
 ## Why
