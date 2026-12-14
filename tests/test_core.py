@@ -1411,5 +1411,16 @@ class BoardView(unittest.TestCase):
             self.assertEqual(app.draw_view(mock.Mock(), None), "")
 
 
+
+class NoTerminal(unittest.TestCase):
+    def test_a_full_screen_view_without_a_terminal_says_so(self):
+        from agentsoneq import app
+        with mock.patch("sys.stdin.isatty", return_value=False), mock.patch("sys.stderr") as err, \
+                mock.patch("curses.wrapper") as wrapper:
+            self.assertEqual(app.run({}, "tree", False), 1)
+        wrapper.assert_not_called()
+        self.assertIn("needs a terminal", "".join(c.args[0] for c in err.write.call_args_list))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -7,6 +7,7 @@ import os
 import re
 import shlex
 import subprocess
+import sys
 import threading
 import time
 import traceback
@@ -868,6 +869,10 @@ class App:
 
 def run(cfg: dict, view: str, stay: bool, agents: bool = False, demo: bool = False) -> int:
     """Start the curses app and return the exit code. ESCDELAY is set short (unless the user set it), so Esc acts at once."""
+    if not (sys.stdin.isatty() and sys.stdout.isatty()):
+        print(f"agentsoneq {view} draws on the whole screen and needs a terminal: run it in a pane or a tab of its own. "
+              "For plain text use `agentsoneq overview`.", file=sys.stderr)
+        return 1
     locale.setlocale(locale.LC_ALL, "")
     os.environ.setdefault("ESCDELAY", "25")
     curses.wrapper(App(cfg, "agents" if agents else view, stay, demo).run)
