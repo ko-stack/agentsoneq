@@ -1,5 +1,7 @@
 # AgentsOneQ
 
+[![tests](https://github.com/ko-stack/agentsoneq/actions/workflows/tests.yml/badge.svg)](https://github.com/ko-stack/agentsoneq/actions/workflows/tests.yml)
+
 **Several coding agents, one working copy.** They know each other's tasks, their edits to the same
 file are fitted together instead of overwriting each other, and one board shows you who needs you.
 It runs in the terminal, as an add-on for [Herdr](https://herdr.dev): no web app, no server, no account.
@@ -71,7 +73,7 @@ bin/agentsoneq board --demo      # a made-up team; click the menu, press ? for k
 
 ## Install
 
-Needs Herdr 0.9.5+, Python 3.11+ (standard library only, nothing to install), macOS or Linux.
+Needs Herdr 0.9.5+, Python 3.11+ (standard library only, nothing to install), git, macOS or Linux.
 
 ```sh
 git clone https://github.com/ko-stack/agentsoneq ~/agentsoneq
@@ -149,4 +151,5 @@ python3 -W error -m unittest discover -s tests
 
 Apache-2.0, see [LICENSE](LICENSE), the same license as Herdr. The table of theme colors comes from Herdr; see [NOTICE](NOTICE).
 
-Written with [Claude Code](https://claude.com/claude-code), directed, tested and used daily by the author.
+Written with [Claude Code](https://claude.com/claude-code), directed, tested and used daily by the author:
+in daily use on multi-agent projects since late November 2026, public since 13 December 2026.
