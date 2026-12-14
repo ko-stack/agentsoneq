@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """Make the README screenshots from made-up data: python3 tools/screenshot.py [theme ...]
 
+Two pictures per theme: the board, and an agent at work beside the project tree.
+
 The board is the real program (`agentsoneq board --demo`, run in tmux and read back with its
 colors). Herdr's own parts, the sidebar and the tab bar, are drawn here from the same demo data and
 the same theme colors, the way Herdr shows the $aoq_* tokens with the rows from the README.
-Writes docs/screenshot-<theme>.svg, and a .png when rsvg-convert is installed. Needs tmux.
+In the second picture the project tree (`agentsoneq tree --demo`) and the notice about the other
+agent's edit (worked out by agentsoneq.merge) are the program's own; the session around them is made up.
+Writes docs/screenshot-<theme>.svg and docs/screenshot-work-<theme>.svg, and a .png of each when
+rsvg-convert is installed. Needs tmux.
 """
 from __future__ import annotations
 
@@ -19,9 +24,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from agentsoneq import config as cfgmod, demo, sidebar, theme  # noqa: E402
+from agentsoneq import config as cfgmod, demo, merge, sidebar, theme  # noqa: E402
 
 COLS, ROWS, SIDE = 136, 33, 26          # the board's pane, and the sidebar's width in cells
+TREE = 46                               # the project tree's pane in the second picture
 CW, CH, FONT = 8.43, 19, 14             # cell size and font size in px (Menlo's advance is 0.602 em)
 BASIC = ["#000000", "#cd0000", "#00cd00", "#cdcd00", "#0000ee", "#cd00cd", "#00cdcd", "#e5e5e5",
          "#7f7f7f", "#ff0000", "#00ff00", "#ffff00", "#5c5cff", "#ff00ff", "#00ffff", "#ffffff"]
@@ -108,17 +114,20 @@ def parse_ansi(text: str, cols: int, rows: int, fg0: str, bg0: str, exact: dict 
     return g
 
 
-def capture(theme_name: str) -> str:
-    """Run the demo board in tmux under the given Herdr theme and return the screen with its colors."""
+def capture(theme_name: str, view: str = "board", cols: int = COLS, keys: tuple = ()) -> str:
+    """Run a demo view in tmux under the given Herdr theme and return the screen with its colors."""
     with tempfile.TemporaryDirectory() as d:
         Path(d, "herdr.toml").write_text(f'[theme]\nname = "{theme_name}"\n')
         Path(d, "commons.toml").write_text(f'[theme]\nherdr_config = "{d}/herdr.toml"\n')
         name = f"hk-shot-{os.getpid()}"
-        cmd = f"{sys.executable} -m agentsoneq board --demo --stay"
-        subprocess.run(["tmux", "new-session", "-d", "-s", name, "-x", str(COLS), "-y", str(ROWS), "-c", str(ROOT),
+        cmd = f"{sys.executable} -m agentsoneq {view} --demo --stay"
+        subprocess.run(["tmux", "new-session", "-d", "-s", name, "-x", str(cols), "-y", str(ROWS), "-c", str(ROOT),
                         "-e", f"AGENTSONEQ_CONFIG={d}/commons.toml", "-e", "TERM=xterm-256color", cmd], check=True)
         try:
             time.sleep(4)
+            if keys:
+                subprocess.run(["tmux", "send-keys", "-t", name, *keys], check=True)
+                time.sleep(1)
             return subprocess.run(["tmux", "capture-pane", "-t", name, "-p", "-e"], check=True, capture_output=True, text=True).stdout
         finally:
             subprocess.run(["tmux", "kill-session", "-t", name], capture_output=True)
@@ -188,6 +197,78 @@ def chrome(theme_name: str, board: Grid) -> Grid:
         g.put(y + 2, 3, clip(status, SIDE - 4), r[role], bold=True)
         g.put(y + 3, 3, clip(c.last_msg, SIDE - 4), muted)
         y += 4
+    return g
+
+
+BASE = """def open_session(user):
+    token = issue(user)
+    store(user, token)
+    return token
+
+
+def refresh(token):
+    if expired(token):
+        return issue(token.user)
+    return token
+"""
+
+
+def session(theme_name: str, tree: Grid) -> Grid:
+    """An agent's pane with the project tree beside it. The agent's own lines are made up; the notice
+    is what agentsoneq.hooks tells an agent whose edit lands in a file another agent just changed."""
+    _, colors = theme.palette(f'[theme]\nname = "{theme_name}"')
+    r = theme.roles(colors)
+    width = COLS - TREE - 1
+    g = Grid(COLS, ROWS, r["text"], r["bg"])
+    g.blit(tree, 0, width + 1)
+    for y in range(ROWS):
+        g.put(y, width, "│", r["muted"])
+    theirs = BASE.replace("    token = issue(user)\n", "    limits.check(user)\n    token = issue(user)\n")
+    old, new = "        return issue(token.user)", "        return TokenService.refresh(token)"
+    verdict, why = merge.analyze_edit(BASE, theirs, old, new, False)
+    assert verdict == "compatible", verdict
+    notice = ("[agentsoneq] Agent rate-limits changed session.py 2 min ago while working on: “Add per-user rate "
+              f"limits”. Checked: {why}. Your edit is applied on top of their version. If your change and theirs "
+              "contradict each other, tell the user.")
+    y = 1
+
+    def say(text: str, fg=None, indent: int = 1, mark: str = "", mark_fg=None, bold: bool = False) -> None:
+        nonlocal y
+        words, line, first = text.split(" "), "", True
+        lines = []
+        for w in words:
+            if line and len(line) + 1 + len(w) > width - indent - 3:
+                lines.append(line)
+                line = w
+            else:
+                line = f"{line} {w}" if line else w
+        lines.append(line)
+        for ln in lines:
+            if first and mark:
+                g.put(y, indent, mark, mark_fg or fg, bold=True)
+            g.put(y, indent + 2, ln, fg, bold=bold)
+            y, first = y + 1, False
+
+    say("Move token refresh into its own service.", mark=">", mark_fg=r["accent"], bold=True)
+    y += 1
+    say("Read api/session.py", mark="●", mark_fg=r["green"])
+    say("Edit api/session.py", mark="●", mark_fg=r["green"])
+    say(notice, r["orange"], indent=3, mark="⎿", mark_fg=r["muted"])
+    say("Their change:", r["muted"], indent=3)
+    for ln in merge.their_diff(BASE, theirs, "session.py").split("\n"):
+        fg = r["green"] if ln.startswith("+") and not ln.startswith("+++") else r["red"] if ln.startswith("-") and not ln.startswith("---") else r["muted"]
+        g.put(y, 5, ln[:width - 6], fg)
+        y += 1
+    y += 1
+    say("Both changes are in session.py now: the rate-limit check that rate-limits added to open_session(), "
+        "and refresh() calling the new TokenService. They do not touch each other. Running the tests.",
+        mark="●", mark_fg=r["text"])
+    y += 1
+    say("Bash pytest tests/api/test_session.py", mark="●", mark_fg=r["green"])
+    say("14 passed in 2.31s", r["muted"], indent=3, mark="⎿", mark_fg=r["muted"])
+    g.put(ROWS - 3, 0, "─" * width, r["muted"])
+    g.put(ROWS - 2, 1, ">", r["accent"], bold=True)
+    g.put(ROWS - 1, 0, "─" * width, r["muted"])
     return g
 
 
@@ -270,13 +351,15 @@ def main(names: list[str]) -> int:
             if theme.is_hex(value):
                 exact.setdefault(theme.xterm256(value), value)
         board = parse_ansi(capture(name), COLS, ROWS, colors["text"], colors["panel_bg"], exact)
-        path = ROOT / "docs" / f"screenshot-{name}.svg"
-        path.write_text(svg(chrome(name, board)), encoding="utf-8")
-        print(path)
-        if shutil.which("rsvg-convert"):
-            png = path.with_suffix(".png")
-            subprocess.run(["rsvg-convert", "-z", "2", "-o", str(png), str(path)], check=True)
-            print(png)
+        tree = parse_ansi(capture(name, "tree", TREE, ("Down", "Right")), TREE, ROWS, colors["text"], colors["panel_bg"], exact)
+        for stem, pane in ((f"screenshot-{name}", board), (f"screenshot-work-{name}", session(name, tree))):
+            path = ROOT / "docs" / f"{stem}.svg"
+            path.write_text(svg(chrome(name, pane)), encoding="utf-8")
+            print(path)
+            if shutil.which("rsvg-convert"):
+                png = path.with_suffix(".png")
+                subprocess.run(["rsvg-convert", "-z", "2", "-o", str(png), str(path)], check=True)
+                print(png)
     return 0
 
 

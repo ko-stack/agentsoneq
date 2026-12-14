@@ -11,6 +11,11 @@ It runs in the terminal, as an add-on for [Herdr](https://herdr.dev): no web app
 <sub>Colors follow your Herdr theme (here one-dark). Made-up agents. The board is the program's own output (`agentsoneq board --demo`); Herdr's sidebar
 and tab bar are drawn around it from the same data by `tools/screenshot.py`.</sub>
 
+![An agent's pane in Herdr beside the AgentsOneQ project tree: the agent is told that another agent changed the same file and that both edits fit](docs/screenshot-work-one-dark.png)
+
+<sub>An agent at work, with the project tree beside it. Its edit lands in a file another agent has just changed: AgentsOneQ checks that
+the two changes fit and tells it what the other one did. The notice and the tree are the program's own output; the session around them is made up.</sub>
+
 ## Why
 
 The usual way to keep agents out of each other's way is a git worktree per agent. That stops working
