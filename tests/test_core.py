@@ -1436,6 +1436,18 @@ class BoardView(unittest.TestCase):
 
 
 
+class Here(unittest.TestCase):
+    def test_the_tab_bar_names_the_focused_project_in_its_color(self):
+        from agentsoneq.cli import here_text
+        cfg = copy.deepcopy(cfgmod.DEFAULTS)
+        cfg["projects"] = {"api": {"color": "green"}}
+        snap = {"focused_workspace_id": "w2", "workspaces": [
+            {"workspace_id": "w1", "label": cfg["dock"]["label"]}, {"workspace_id": "w2", "label": "api"}]}
+        self.assertEqual(here_text(cfg, snap), "🟢 api")
+        self.assertEqual(here_text(cfg, {**snap, "focused_workspace_id": "w1"}), "")  # the board's own workspace
+        self.assertEqual(here_text(cfg, None), "")
+
+
 class FileLinks(unittest.TestCase):
     def test_a_file_link_gives_its_path(self):
         from agentsoneq.tools import link_path

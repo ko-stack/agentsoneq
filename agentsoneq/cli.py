@@ -57,6 +57,30 @@ def cmd_theme(cfg, args) -> int:
     return 0
 
 
+# A dot in the project's color: Herdr strips styles from the tab bar, but an emoji keeps its own color.
+COLOR_DOTS = {"blue": "🔵", "green": "🟢", "red": "🔴", "yellow": "🟡", "purple": "🟣", "brown": "🟤", "orange": "🟠",
+              "teal": "🩵", "pink": "🩷", "gray": "⚪", "white": "⚪", "plain": "⚪"}
+
+
+def here_text(cfg, snap: dict | None) -> str:
+    """The focused project for the tab bar: a dot in its color and its name; '' for the board's own workspace."""
+    if not snap:
+        return ""
+    wid = snap.get("focused_workspace_id")
+    ws = next((w for w in snap.get("workspaces", []) if w.get("workspace_id") == wid), None)
+    if not ws or ws.get("label") == cfg["dock"]["label"]:
+        return ""
+    color = cfgmod.project_settings(cfg, ws["label"]).get("color", "")
+    return f"{COLOR_DOTS.get(color, '⚪')} {ws['label']}"
+
+
+def cmd_here(cfg, args) -> int:
+    """One short line for Herdr's tab bar: which project the focused tab belongs to. Reads only Herdr's snapshot,
+    so it can run every second."""
+    print(here_text(cfg, Herdr(cfg["herdr_bin"]).snapshot()))
+    return 0
+
+
 def cmd_bar(cfg, args) -> int:
     """One line for Herdr's tab bar. The same tick refreshes sidebar tokens, sends notifications,
     accounts time and delivers queued prompts, so all of that works while the board is closed."""
@@ -511,6 +535,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("bar", help="one-line counter for Herdr's tab bar; refreshes sidebar tokens")
     p.add_argument("--no-sidebar", action="store_true", help="do not report sidebar tokens")
     p.add_argument("--no-tick", action="store_true", help="no notifications, time accounting or queue delivery")
+    sub.add_parser("here", help="the focused project with a dot in its color, for Herdr's tab bar")
     p = sub.add_parser("queue", help="queue a prompt for an agent; it is sent when the agent is free")
     p.add_argument("target", nargs="?", help="agent name or pane id")
     p.add_argument("text", nargs="*", help="the prompt")
@@ -587,4 +612,4 @@ def main(argv: list[str] | None = None) -> int:
     return {"eta": cmd_eta, "ask": cmd_ask, "watch": cmd_watch, "bar": cmd_bar, "overview": cmd_overview, "mark": cmd_mark, "config": cmd_config,
             "queue": cmd_queue, "stats": cmd_stats, "dock": cmd_dock, "inspect": cmd_inspect, "hook": cmd_hook, "hooks": cmd_hooks,
             "claim": cmd_claim, "release": cmd_release, "claims": cmd_claims,
-            "theme": cmd_theme, "doctor": cmd_doctor, "open-link": cmd_open_link}[cmd](cfg, args)
+            "theme": cmd_theme, "doctor": cmd_doctor, "open-link": cmd_open_link, "here": cmd_here}[cmd](cfg, args)

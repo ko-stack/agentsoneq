@@ -5,6 +5,7 @@
 - **Clickable file links**: Ctrl-click on a link to a file or folder in a pane opens it (a Herdr link
   handler; Claude Code needs `FORCE_HYPERLINK=1`). See [Clickable file links](docs/REFERENCE.md#clickable-file-links).
 - A full-screen view started without a terminal says so instead of a traceback.
+- **`agentsoneq here`** for the tab bar: the project of the focused tab, after a dot in its color.
 - A click on the board right after the cards moved (a card came, went or changed place) only selects the
   card under the mouse instead of opening it: it may not be the one you aimed at.
 

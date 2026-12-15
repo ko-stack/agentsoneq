@@ -81,11 +81,15 @@ finds the workspace by its label.
 sidebar tokens, sends notifications, accounts time for the statistics, checks the watches, delivers queued
 prompts and tells an agent to go ahead when its question with a default got no answer in time, so
 these work while the board is closed. (Queued prompts are also delivered while a board or tree is open.)
+`agentsoneq here` names the project of the focused tab, after a dot in the project's color (`🟢 api`),
+so you can tell where you are when you look at one tab. It only reads Herdr's state and can run every
+second. (Herdr shows the tab bar text in one color: the dot is an emoji, which keeps its own.)
 Add to `~/.config/herdr/config.toml`:
 
 ```toml
 [ui]
 tab_bar_right = [
+  { type = "command", command = "/path/to/agentsoneq/bin/agentsoneq here", interval_seconds = 1, timeout_seconds = 3 },
   { type = "command", command = "/path/to/agentsoneq/bin/agentsoneq bar", interval_seconds = 10, timeout_seconds = 10 },
   { type = "datetime", format = "%H:%M" },
 ]
