@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Clickable file links**: Ctrl-click on a link to a file or folder in a pane opens it (a Herdr link
+  handler; Claude Code needs `FORCE_HYPERLINK=1`). See [Clickable file links](docs/REFERENCE.md#clickable-file-links).
+- A full-screen view started without a terminal says so instead of a traceback.
+
 ## 1.0.0 (2026-12-13)
 
 First public version.

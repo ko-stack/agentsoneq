@@ -1412,6 +1412,32 @@ class BoardView(unittest.TestCase):
 
 
 
+class FileLinks(unittest.TestCase):
+    def test_a_file_link_gives_its_path(self):
+        from agentsoneq.tools import link_path
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d, "a b.md")
+            f.write_text("x")
+            url = "file://" + str(f).replace(" ", "%20")
+            self.assertEqual(link_path(url), str(f))
+            self.assertEqual(link_path(url + ":12"), str(f))
+            self.assertEqual(link_path(url + ":12:3"), str(f))
+            self.assertEqual(link_path(url + "#L4"), str(f))
+            self.assertEqual(link_path("file://localhost" + str(f)), str(f))
+        self.assertEqual(link_path("file:///tmp/t%C3%B5ukelaager"), "/tmp/tõukelaager")
+        self.assertIsNone(link_path("https://example.com/a.md"))
+        self.assertIsNone(link_path("file://some-other-host/etc/hosts"))
+
+    def test_open_link_opens_the_file_and_refuses_other_links(self):
+        from agentsoneq import cli
+        with tempfile.TemporaryDirectory() as d, mock.patch("subprocess.Popen") as popen, mock.patch("sys.stderr"):
+            self.assertEqual(cli.main(["open-link", "file://" + d]), 0)
+            self.assertEqual(popen.call_args.args[0][1], d)
+            self.assertEqual(cli.main(["open-link", "https://example.com"]), 2)
+            self.assertEqual(cli.main(["open-link", "file://" + d + "/missing.md"]), 1)
+            self.assertEqual(popen.call_count, 1)
+
+
 class NoTerminal(unittest.TestCase):
     def test_a_full_screen_view_without_a_terminal_says_so(self):
         from agentsoneq import app

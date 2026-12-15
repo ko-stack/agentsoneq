@@ -36,6 +36,9 @@ If it is empty, you are not running in Herdr: skip these commands.
   to see who else is working and on what. If you cannot tell whether another agent touches the same
   thing, read its pane yourself (`herdr pane read <pane id> --lines 60`; the id is in that list)
   before you ask the user. Ask the user when it does overlap or stays unclear.
+- When you name a file or a folder for the user, write it as a Markdown link with the absolute path,
+  `[README.md](/home/me/project/README.md)`: the user can Ctrl-click it in Herdr to open it
+  ([Clickable file links](REFERENCE.md#clickable-file-links)).
 ```
 
 What each line buys you:
@@ -47,6 +50,7 @@ What each line buys you:
 | A waiting agent polls in a loop (and pays for every check), or stops and forgets | The agent stops; the heartbeat checks, with no model involved, and prompts it |
 | The card says "working" | The card counts down: `~25 min left`, `overdue 4 min` |
 | An agent asks you whether another agent is using the same server | It looks at the other agent's task and screen itself, and asks you only when they do overlap |
+| A path in an answer is text you copy | A Ctrl-click opens the file or the folder |
 
 An agent can forget the first line. `[ask] enforce = true` in the config holds it to it: a turn that ends
 with a question or an offer that is not on the card is sent back once

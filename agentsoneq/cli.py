@@ -480,6 +480,23 @@ def cmd_doctor(cfg, args) -> int:
     return 0 if ok else 1
 
 
+def cmd_open_link(cfg, args) -> int:
+    """Open the file or folder of a clicked file:// link: Herdr opens only web links by itself."""
+    import subprocess
+    from .tools import link_path, system_opener
+    url = args.url or os.environ.get("HERDR_PLUGIN_CLICKED_URL", "")
+    path = link_path(url)
+    if not path:
+        print(f"not a link to a local file: {url}", file=sys.stderr)
+        return 2
+    if not os.path.exists(path):
+        print(f"no such file or folder: {path}", file=sys.stderr)
+        return 1
+    subprocess.Popen([system_opener(), path], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                     stderr=subprocess.DEVNULL, start_new_session=True)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     """Parse the command line and run the command (default: board). Returns the exit code; 2 for a config error."""
     ap = argparse.ArgumentParser(prog="agentsoneq", description="Several coding agents in one working copy, for Herdr: a board of who needs you, shared tasks, edits that do not collide.")
@@ -555,6 +572,8 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("config", help="print the config path")
     p.add_argument("--init", action="store_true", help="write the example config there")
     sub.add_parser("doctor", help="check that herdr, the config and the agent hooks are found")
+    p = sub.add_parser("open-link", help="open a clicked file:// link with the system's default app (Herdr's link handler)")
+    p.add_argument("url", nargs="?", help="the link (default: $HERDR_PLUGIN_CLICKED_URL)")
     args = ap.parse_args(argv)
     try:
         cfg = cfgmod.load()
@@ -568,4 +587,4 @@ def main(argv: list[str] | None = None) -> int:
     return {"eta": cmd_eta, "ask": cmd_ask, "watch": cmd_watch, "bar": cmd_bar, "overview": cmd_overview, "mark": cmd_mark, "config": cmd_config,
             "queue": cmd_queue, "stats": cmd_stats, "dock": cmd_dock, "inspect": cmd_inspect, "hook": cmd_hook, "hooks": cmd_hooks,
             "claim": cmd_claim, "release": cmd_release, "claims": cmd_claims,
-            "theme": cmd_theme, "doctor": cmd_doctor}[cmd](cfg, args)
+            "theme": cmd_theme, "doctor": cmd_doctor, "open-link": cmd_open_link}[cmd](cfg, args)

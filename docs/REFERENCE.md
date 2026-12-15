@@ -239,6 +239,25 @@ The first line is a menu you can click: Board · Projects & files · Agents & sk
 | y | copy path |
 | . | show hidden files |
 
+## Clickable file links
+
+Herdr opens a web link when you Ctrl-click it, but not a link to a file. With AgentsOneQ installed as a
+Herdr plugin (`herdr plugin link` or `herdr plugin install`), Ctrl-click on a `file://` link opens the file
+with the system's default app, and a folder in the file manager (`agentsoneq open-link`, `open` on macOS,
+`xdg-open` elsewhere). A `:12` line suffix is dropped.
+
+The agent has to write the link as a link, not as plain text:
+
+- **Claude Code** writes a Markdown link such as `[README](/home/me/project/README.md)` as a terminal
+  link, but only when it knows the terminal supports links, which it does not for Herdr. Set
+  `"FORCE_HYPERLINK": "1"` in the `env` block of `~/.claude/settings.json`; new sessions pick it up.
+  A bare path or a path in backticks stays plain text.
+- Tell your agents to write paths as Markdown links with the absolute path (see
+  [Instructions for your agents](agent-instructions.md)).
+
+Links open only while Herdr's mouse capture is on (`ui.mouse_capture`, on by default). The click is
+Ctrl-click on every system, macOS included; your terminal has to pass it to Herdr.
+
 ## What a project's agents can do
 
 **Agents & skills** (in the menu) lists, per project, the subagents and skills defined for it (its own, those shared

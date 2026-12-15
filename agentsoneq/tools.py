@@ -373,6 +373,23 @@ def vcs_status(root: str) -> dict[str, str]:
     return out
 
 
+def link_path(url: str) -> str | None:
+    """The local path a clicked file:// link points at; None for any other link. A #fragment is dropped, and so is a
+    :line or :line:column suffix when the path with it does not exist."""
+    import re
+    from urllib.parse import unquote, urlsplit
+    u = urlsplit(url)
+    host = (u.netloc or "").lower()
+    me = socket.gethostname().lower()
+    if u.scheme != "file" or host not in ("", "localhost", me, me.split(".")[0]) or not u.path:
+        return None
+    path = unquote(u.path)
+    m = re.fullmatch(r"(.+?)(?::\d+){1,2}", path)
+    if m and not os.path.exists(path):
+        path = m.group(1)
+    return path
+
+
 def system_opener() -> str:
     """The program that opens a file with its default application: open on macOS, xdg-open elsewhere."""
     return "open" if sys.platform == "darwin" else "xdg-open"
