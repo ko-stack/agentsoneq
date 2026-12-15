@@ -235,6 +235,65 @@ def restyle(text: str, by_role: dict) -> str:
     return MANAGED_LINE.sub(lambda m: m.group(1) + (by_role.get(MANAGED[m.group(2)]) or "reset") + m.group(4), text)
 
 
+# [theme.custom] accent is the active tab's background and the focused pane's border. With [theme] tab_accent it
+# takes the color of the focused project; the comment keeps the user's own accent for everything else.
+ACCENT_MARK = "# agentsoneq: follows the focused project, else "
+ACCENT_LINE = re.compile(r'^([ \t]*accent[ \t]*=[ \t]*")([^"]*)("[ \t]*' + re.escape(ACCENT_MARK) + r'(\S+).*)$', re.M)
+PLAIN_ACCENT = re.compile(r'^([ \t]*accent[ \t]*=[ \t]*")([^"]*)(".*)$', re.M)
+CUSTOM_HEAD = re.compile(r'^\[theme\.custom\][ \t]*$', re.M)
+
+
+def accent_text(text: str, color: str | None) -> str:
+    """Herdr's config text with [theme.custom] accent set to color; None: back to the user's own accent."""
+    m = ACCENT_LINE.search(text)
+    if m:
+        return text[:m.start(2)] + (color or m.group(4)) + text[m.end(2):]
+    if color is None:
+        return text  # never touched: nothing to put back
+    head = CUSTOM_HEAD.search(text)
+    if not head:
+        base = palette(text)[1]["accent"]
+        return text.rstrip("\n") + f'\n\n[theme.custom]\naccent = "{color}"  {ACCENT_MARK}{base}\n'
+    nxt = re.search(r'^\[', text[head.end():], re.M)
+    end = head.end() + nxt.start() if nxt else len(text)
+    body = text[head.end():end]
+    pm = PLAIN_ACCENT.search(body)
+    if pm:
+        body = body[:pm.start()] + f'{pm.group(1)}{color}"  {ACCENT_MARK}{pm.group(2)}' + body[pm.end():]
+    else:
+        body = f'\naccent = "{color}"  {ACCENT_MARK}{palette(text)[1]["accent"]}' + body
+    return text[:head.end()] + body + text[end:]
+
+
+def project_accent(cfg: dict | None, label: str | None) -> str | None:
+    """The color the active tab gets for a project: the one its name has in the sidebar; None for none."""
+    from . import config as cfgmod
+    if not label:
+        return None
+    color = cfgmod.project_settings(cfg or {}, label).get("color", "")
+    return sidebar_hex(color, load(cfg)[1].get(color)) if color else None
+
+
+def set_accent(cfg: dict | None, color: str | None) -> bool:
+    """Write the accent into Herdr's config. True when the file changed (Herdr then has to reload it)."""
+    path = herdr_config_path(cfg)
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError:
+        return False
+    new = accent_text(text, color)
+    if new == text:
+        return False
+    try:
+        tomllib.loads(new)  # never leave Herdr with a config it cannot read
+    except tomllib.TOMLDecodeError:
+        return False
+    tmp = path.with_name(path.name + ".agentsoneq-accent.tmp")
+    tmp.write_text(new, encoding="utf-8")
+    os.replace(tmp, path)
+    return True
+
+
 def sync(cfg: dict | None = None) -> bool:
     """Bring the $aoq_* colors in Herdr's config in line with its theme. True when the file was changed."""
     path = herdr_config_path(cfg)

@@ -1437,15 +1437,31 @@ class BoardView(unittest.TestCase):
 
 
 class Here(unittest.TestCase):
-    def test_the_tab_bar_names_the_focused_project_in_its_color(self):
+    def test_the_tab_bar_names_the_focused_project(self):
         from agentsoneq.cli import here_text
         cfg = copy.deepcopy(cfgmod.DEFAULTS)
         cfg["projects"] = {"api": {"color": "green"}}
         snap = {"focused_workspace_id": "w2", "workspaces": [
-            {"workspace_id": "w1", "label": cfg["dock"]["label"]}, {"workspace_id": "w2", "label": "api"}]}
-        self.assertEqual(here_text(cfg, snap), "🟢 api")
+            {"workspace_id": "w1", "label": cfg["dock"]["label"]}, {"workspace_id": "w2", "label": "api "}]}
+        self.assertEqual(here_text(cfg, snap), "🅐 api")
         self.assertEqual(here_text(cfg, {**snap, "focused_workspace_id": "w1"}), "")  # the board's own workspace
         self.assertEqual(here_text(cfg, None), "")
+
+    def test_the_accent_follows_the_project_and_comes_back(self):
+        from agentsoneq.theme import accent_text
+        import tomllib
+        text = '[theme]\nname = "terminal"\n\n[theme.custom]\nsurface0 = "#2e3443"\naccent = "#e0e0e0"\n\n[ui]\nx = 1\n'
+        green = accent_text(text, "#198b35")
+        self.assertEqual(tomllib.loads(green)["theme"]["custom"]["accent"], "#198b35")
+        self.assertEqual(tomllib.loads(accent_text(green, "#e72a3a"))["theme"]["custom"]["accent"], "#e72a3a")
+        back = accent_text(green, None)
+        self.assertEqual(tomllib.loads(back)["theme"]["custom"]["accent"], "#e0e0e0")
+        self.assertEqual(accent_text(back, None), back)
+        self.assertEqual(accent_text(text, None), text)  # never touched: left alone
+        added = accent_text('[theme]\nname = "terminal"\n', "#198b35")
+        self.assertEqual(tomllib.loads(added)["theme"]["custom"]["accent"], "#198b35")
+        noline = accent_text('[theme.custom]\nsurface0 = "#111111"\n[ui]\n', "#198b35")
+        self.assertEqual(tomllib.loads(noline)["theme"]["custom"], {"surface0": "#111111", "accent": "#198b35"})
 
 
 class FileLinks(unittest.TestCase):

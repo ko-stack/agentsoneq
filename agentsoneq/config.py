@@ -124,6 +124,9 @@ DEFAULTS: dict = {
         # Keep the fg of the $aoq_* sidebar tokens in Herdr's config in step with its theme. Herdr takes
         # only fixed hex colors there, so following the theme means rewriting them when it changes.
         "sync_sidebar": False,
+        # The active tab (and the focused pane's border) in the color of the focused project: `agentsoneq here`
+        # sets [theme.custom] accent in Herdr's config when you change project, and Herdr reloads it.
+        "tab_accent": False,
         # Ask the terminal for the theme's exact colors (it redefines palette entries of the board's own
         # pane). false: always the nearest of the terminal's 256 colors.
         "exact_colors": True,

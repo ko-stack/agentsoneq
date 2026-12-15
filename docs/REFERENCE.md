@@ -81,9 +81,13 @@ finds the workspace by its label.
 sidebar tokens, sends notifications, accounts time for the statistics, checks the watches, delivers queued
 prompts and tells an agent to go ahead when its question with a default got no answer in time, so
 these work while the board is closed. (Queued prompts are also delivered while a board or tree is open.)
-`agentsoneq here` names the project of the focused tab, after a dot in the project's color (`🟢 api`),
-so you can tell where you are when you look at one tab. It only reads Herdr's state and can run every
-second. (Herdr shows the tab bar text in one color: the dot is an emoji, which keeps its own.)
+`agentsoneq here` names the project of the focused tab (`🅐 api`), so you can tell where you are when
+you look at one tab. It only reads Herdr's state and can run every second. Herdr shows the tab bar text
+in one color; for the project's color set `tab_accent = true` under `[theme]` in agentsoneq's config:
+the active tab, and the border of the focused pane, then take the color the project has in the sidebar.
+Herdr has one accent color for everything, so `agentsoneq here` rewrites `accent` in `[theme.custom]` of
+Herdr's config when you change project and has Herdr reload it. The comment it adds keeps your own
+accent, which comes back in the board's workspace and in projects without a color.
 Add to `~/.config/herdr/config.toml`:
 
 ```toml

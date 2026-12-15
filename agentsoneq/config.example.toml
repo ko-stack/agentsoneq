@@ -59,6 +59,7 @@
 [theme]
 # Colors are taken from Herdr's theme; nothing here sets one. See "Colors follow Herdr's theme" in docs/REFERENCE.md.
 # sync_sidebar = false   # true: keep the fg of the $aoq_* sidebar tokens in Herdr's config in step with its theme
+# tab_accent = true   # the active tab in the color of the focused project (needs `agentsoneq here` in the tab bar)
 # exact_colors = true    # false: the nearest of the terminal's 256 colors instead of the theme's exact ones
 # appearance = "dark"    # dark | light: which theme to follow when Herdr has auto_switch = true
 # herdr_config = ""      # Herdr's config.toml; empty: ~/.config/herdr/config.toml
