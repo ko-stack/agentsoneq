@@ -7,6 +7,9 @@ import time
 from . import config as cfgmod
 from .util import age, one_line, time_left
 
+# A click this soon after the cards moved may be aimed at what was there before: it only selects.
+SETTLE_SECONDS = 1.0
+
 COLUMNS = [("attention", "NEEDS YOU", 1), ("working", "WORKING", 2), ("idle", "DONE", 3),
            ("program", "PROGRAMS", 6)]
 
@@ -20,6 +23,8 @@ class Board:
         self.buttons: list[tuple[int, int, tuple | None]] = []
         self.cards: list[tuple] = []
         self.cols: dict[str, list] = {}
+        self.layout: tuple = ()      # which card is where, as last drawn
+        self.moved_at = 0.0          # when that last changed (time.monotonic)
 
     def filters(self) -> list[tuple[tuple | None, str]]:
         """The filter buttons: All, then the groups and the projects that have cards: [(filter, label)]."""
@@ -114,6 +119,9 @@ class Board:
                 put(scr, line + 2, x0, f"   {one_line(c.info) or ' '}", curses.A_DIM, width - 1)
                 self.cards.append((x0, x0 + width, line, line + 3, i, j, c))
                 line += 4
+        layout = tuple((x0, y0, c.pane or c.session or c.name) for x0, _, y0, _, _, _, c in self.cards)
+        if layout != self.layout:  # a card came, went or moved: a click on its old place must not open another one
+            self.layout, self.moved_at = layout, time.monotonic()
         put(scr, h - 1, 0, " Enter open · i agent info · a answer · p prompt · + queue · n new agent · O open project · v conversation · m mark · f filter"
             " · Tab next view" + ("" if self.app.stay else " · q close"), curses.A_DIM)
 
@@ -137,6 +145,10 @@ class Board:
             for x0, x1, y0, y1, i, j, card in self.cards:
                 if x0 <= mx < x1 and y0 <= my < y1:
                     self.x, self.y = i, j
+                    if time.monotonic() - self.moved_at < SETTLE_SECONDS:
+                        app.message = (f"The cards moved as you clicked: {card.project} · {card.label} is selected. "
+                                       "Click it again or press Enter to open it.")
+                        return False
                     return app.focus(card)
             return False
         card = self.selected()

@@ -1,3 +1,4 @@
+import copy
 import json
 import os
 import tempfile
@@ -1382,6 +1383,29 @@ class BoardView(unittest.TestCase):
         elsewhere = sum(1 for k in ("attention", "working") for c in board.cols[k] if c.modified)
         self.assertEqual(text.count("last active"), elsewhere)
         self.assertEqual(text.count("done "), len(board.cols["idle"]))
+
+    def test_a_click_right_after_the_cards_moved_only_selects(self):
+        board, _ = self.draw("attention", 60)
+        app = board.app
+        x0, _, y0, _, i, j, first = board.cards[0]
+        board.moved_at -= 5   # the cards have stood still for a while
+        with mock.patch.object(app, "focus", return_value=True) as focus:
+            import curses
+            self.assertTrue(board.key(None, curses.KEY_MOUSE, (x0 + 1, y0, curses.BUTTON1_CLICKED)))
+            self.assertIs(focus.call_args.args[0], first)
+            # another card arrives above it, so the click lands on a card the user did not see there
+            app.state.cards.insert(0, copy.copy(app.state.cards[0]))
+            app.state.cards[0].pane, app.state.cards[0].name = "w9:p9", "aaa-new"
+            scr = self.Screen(60, 400)
+            with mock.patch("curses.color_pair", lambda n: 0):
+                board.draw(scr)
+            focus.reset_mock()
+            self.assertFalse(board.key(None, curses.KEY_MOUSE, (x0 + 1, y0, curses.BUTTON1_CLICKED)))
+            focus.assert_not_called()
+            self.assertIn("moved as you clicked", app.message)
+            board.moved_at -= 5
+            self.assertTrue(board.key(None, curses.KEY_MOUSE, (x0 + 1, y0, curses.BUTTON1_CLICKED)))
+            focus.assert_called_once()
 
     def test_two_panes_on_one_conversation_say_so(self):
         from agentsoneq.app import App
