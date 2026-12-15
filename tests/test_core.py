@@ -1476,7 +1476,7 @@ class FileLinks(unittest.TestCase):
             self.assertEqual(link_path(url + ":12:3"), str(f))
             self.assertEqual(link_path(url + "#L4"), str(f))
             self.assertEqual(link_path("file://localhost" + str(f)), str(f))
-        self.assertEqual(link_path("file:///tmp/t%C3%B5ukelaager"), "/tmp/tõukelaager")
+        self.assertEqual(link_path("file:///tmp/caf%C3%A9"), "/tmp/café")
         self.assertIsNone(link_path("https://example.com/a.md"))
         self.assertIsNone(link_path("file://some-other-host/etc/hosts"))
 
