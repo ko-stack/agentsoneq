@@ -30,6 +30,10 @@ STARTER = "herdr.command"   # the script that starts Herdr in a terminal window 
 RELAUNCH = 30.0             # seconds before an application that did not come up is started again
 LOOK = 300.0                # how often to look again which terminal shows Herdr (a full ps with ttys is slow)
 INSIDE_APP = ".app/Contents/MacOS/"
+# AgentsOneQ.app (macos/ in the checkout): Herdr in a window of its own, with the count on its own icon. When it
+# is installed, the script application is not started; the window reads app.json instead.
+NATIVE = ("~/Applications/AgentsOneQ.app", "/Applications/AgentsOneQ.app")
+NATIVE_STATE = "app.json"
 
 
 def source(state: Path) -> tuple[str, str]:
@@ -128,16 +132,30 @@ def start(text: str, build: str) -> None:
     tools.open_hidden(app)
 
 
+def native_app() -> Path | None:
+    """Where AgentsOneQ.app is installed; None when it is not."""
+    return next((p for p in (Path(x).expanduser() for x in NATIVE) if p.is_dir()), None)
+
+
+def native_state(cfg: dict, count: int, now: float) -> dict:
+    """What AgentsOneQ.app reads: the count for its icon, and how to start Herdr in its window."""
+    herdr = tools.find_bin("herdr", cfg["herdr_bin"], tools.HERDR_FALLBACKS, env="HERDR_BIN_PATH")
+    return {"count": count, "at": now, "herdr": herdr or "herdr", "profile": cfg["notify"]["badge_profile"]}
+
+
 def update(cfg: dict, count: int, now: float | None = None) -> None:
     """The heartbeat's part: write the number of agents that need you where the application reads it, and start
     the application when it is wanted and not running. With the badge turned off, tell a running one to quit."""
     if sys.platform != "darwin":
         return
-    on = bool(cfg["notify"]["badge"])
+    now = now or time.time()
+    native = native_app()
+    if native:
+        store.update_json(NATIVE_STATE, lambda d: (d.clear(), d.update(native_state(cfg, count, now))))
+    on = bool(cfg["notify"]["badge"]) and not native   # the app has the count on its own icon
     before = store.read_json(STATE)
     if not on and not before.get("on"):
         return
-    now = now or time.time()
     if on:
         starter(cfg)
     text, build = source(store.private_dir() / STATE)

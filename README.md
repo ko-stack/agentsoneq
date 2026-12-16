@@ -55,6 +55,8 @@ AgentsOneQ gives them that, and gives you the overview:
 - **See how long it will take**: an agent can say when it expects to be done (`agentsoneq eta`),
   and its card counts down: `~25 min left`, or `overdue 4 min`.
 - **Find out where the time goes**: how long agents worked and how long they sat waiting for you.
+- **A window of its own** (`agentsoneq app install`): Herdr in an AgentsOneQ window, apart from your terminal;
+  on macOS an app whose Dock icon carries the number of agents that need you, on Linux a desktop entry.
 - **See the count from any application** (macOS): a Dock icon with the number of agents that need you;
   a click takes you to Herdr.
 

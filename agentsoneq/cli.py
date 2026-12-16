@@ -74,6 +74,12 @@ def here_text(cfg, snap: dict | None) -> str:
     return f"{cfgmod.project_settings(cfg, label)['icon']} {label}" if label else ""
 
 
+def cmd_app(cfg, args) -> int:
+    """Install the window of its own: AgentsOneQ.app on macOS, a desktop entry on Linux."""
+    from . import desktop
+    return desktop.install(cfg)
+
+
 def cmd_here(cfg, args) -> int:
     """One short line for Herdr's tab bar: which project the focused tab belongs to. With [theme] tab_accent the
     active tab also takes the project's color. Reads only Herdr's snapshot, so it can run every second."""
@@ -540,6 +546,8 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("bar", help="one-line counter for Herdr's tab bar; refreshes sidebar tokens")
     p.add_argument("--no-sidebar", action="store_true", help="do not report sidebar tokens")
     p.add_argument("--no-tick", action="store_true", help="no notifications, time accounting or queue delivery")
+    p = sub.add_parser("app", help="a window of its own for Herdr, with the AgentsOneQ icon (macOS: an app; Linux: a desktop entry)")
+    p.add_argument("action", choices=["install"])
     sub.add_parser("here", help="the focused project with a dot in its color, for Herdr's tab bar")
     p = sub.add_parser("queue", help="queue a prompt for an agent; it is sent when the agent is free")
     p.add_argument("target", nargs="?", help="agent name or pane id")
@@ -617,4 +625,4 @@ def main(argv: list[str] | None = None) -> int:
     return {"eta": cmd_eta, "ask": cmd_ask, "watch": cmd_watch, "bar": cmd_bar, "overview": cmd_overview, "mark": cmd_mark, "config": cmd_config,
             "queue": cmd_queue, "stats": cmd_stats, "dock": cmd_dock, "inspect": cmd_inspect, "hook": cmd_hook, "hooks": cmd_hooks,
             "claim": cmd_claim, "release": cmd_release, "claims": cmd_claims,
-            "theme": cmd_theme, "doctor": cmd_doctor, "open-link": cmd_open_link, "here": cmd_here}[cmd](cfg, args)
+            "theme": cmd_theme, "doctor": cmd_doctor, "open-link": cmd_open_link, "here": cmd_here, "app": cmd_app}[cmd](cfg, args)

@@ -5,6 +5,9 @@
 - **Clickable file links**: Ctrl-click on a link to a file or folder in a pane opens it (a Herdr link
   handler; Claude Code needs `FORCE_HYPERLINK=1`). See [Clickable file links](docs/REFERENCE.md#clickable-file-links).
 - A full-screen view started without a terminal says so instead of a traceback.
+- **A window of its own** (`agentsoneq app install`): AgentsOneQ.app on macOS (Swift), with the count on its
+  Dock icon; a desktop entry on Linux.
+- The Dock icon has the same picture as the project's avatar (`assets/icon.png`).
 - **`agentsoneq here`** for the tab bar: the project of the focused tab. With `[theme] tab_accent = true`
   the active tab takes the project's color.
 - A click on the board right after the cards moved (a card came, went or changed place) only selects the

@@ -1247,7 +1247,8 @@ class Badge(unittest.TestCase):
         self.dir = tempfile.TemporaryDirectory()
         self.addCleanup(self.dir.cleanup)
         for p in (mock.patch.dict(os.environ, {"XDG_STATE_HOME": self.dir.name}), mock.patch.object(badge.sys, "platform", "darwin"),
-                  mock.patch.object(badge.tools, "tty_processes", return_value=self.ROWS)):
+                  mock.patch.object(badge.tools, "tty_processes", return_value=self.ROWS),
+                  mock.patch.object(badge, "native_app", return_value=None)):  # not whatever this machine has installed
             p.start()
             self.addCleanup(p.stop)
         self.alive = False
@@ -1462,6 +1463,28 @@ class Here(unittest.TestCase):
         self.assertEqual(tomllib.loads(added)["theme"]["custom"]["accent"], "#198b35")
         noline = accent_text('[theme.custom]\nsurface0 = "#111111"\n[ui]\n', "#198b35")
         self.assertEqual(tomllib.loads(noline)["theme"]["custom"], {"surface0": "#111111", "accent": "#198b35"})
+
+
+class OwnWindow(unittest.TestCase):
+    def test_the_desktop_entry_starts_herdr_in_a_window_with_its_own_class(self):
+        from agentsoneq import desktop
+        text = desktop.entry("/usr/bin/kitty", ["--class", "agentsoneq"], "agentsoneq", "/opt/my tools/herdr", "/home/me")
+        self.assertIn('Exec=/usr/bin/kitty --class agentsoneq "/opt/my tools/herdr"\n', text)
+        self.assertIn("StartupWMClass=agentsoneq\n", text)
+        self.assertIn("Icon=agentsoneq\n", text)
+        self.assertTrue(desktop.ICON.exists())
+
+    def test_with_the_app_installed_the_count_goes_to_it_and_no_script_icon_starts(self):
+        from agentsoneq import badge
+        cfg = copy.deepcopy(cfgmod.DEFAULTS)
+        cfg["notify"]["badge"] = True
+        with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, {"XDG_STATE_HOME": d}), \
+                mock.patch.object(badge.sys, "platform", "darwin"), \
+                mock.patch.object(badge, "native_app", return_value=Path(d, "AgentsOneQ.app")), \
+                mock.patch.object(badge, "start") as start:
+            badge.update(cfg, 3, now=1000.0)
+            self.assertEqual(marks.read_json("app.json")["count"], 3)
+            start.assert_not_called()
 
 
 class FileLinks(unittest.TestCase):

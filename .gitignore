@@ -5,5 +5,7 @@ __pycache__/
 build/
 dist/
 .venv/
+# the Swift build of macos/
+/macos/.build/
 # personal screenshots; the ones for the README are made by tools/screenshot.py into docs/
 /*.png

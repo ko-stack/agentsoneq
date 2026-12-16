@@ -349,6 +349,21 @@ enabled = true
 Statistics are sampled on each tab-bar tick and kept for 30 days in
 `~/.local/state/agentsoneq/stats.json`. Nothing leaves your machine.
 
+### A window of its own
+
+`agentsoneq app install` gives Herdr a window of its own with the AgentsOneQ icon, apart from your terminal:
+you can close or open your terminal without touching it, and closing the window only detaches from Herdr (the
+agents run on in Herdr's server).
+
+- **macOS:** builds **AgentsOneQ.app** from `macos/` (Swift and [SwiftTerm](https://github.com/migueldeicaza/SwiftTerm);
+  needs Xcode or its command line tools) into `~/Applications`, signed for your machine only. The window takes
+  its font and colors from the Terminal profile in `badge_profile` (empty: Terminal's colors are not used).
+  Its Dock icon carries the number of agents that need you, so the script icon described below is not started
+  while the app is installed. Option is not Meta, as in Terminal, so it types @, [ and ] on keyboards that need it.
+- **Linux:** a desktop entry, `~/.local/share/applications/agentsoneq.desktop`, with the icon, that starts
+  `herdr` in the first of Ghostty, kitty, WezTerm, Alacritty, foot or xterm that is installed, in a window with a
+  class of its own: your dock or task bar shows it as AgentsOneQ, not as one more terminal window.
+
 ### A number in the Dock (macOS)
 
 With `badge = true` under `[notify]` the heartbeat starts a small application, **AgentsOneQ**, whose Dock icon
