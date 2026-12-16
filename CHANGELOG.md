@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- `agentsoneq here`, which the tab bar runs every second, starts without the command line's imports:
+  about 40 % less CPU.
+- A symlinked Herdr config (dotfiles) stays a symlink when AgentsOneQ changes a line in it, and keeps
+  its permissions.
+
 ## 1.1.0 (2026-12-16)
 
 - **Clickable file links**: Ctrl-click on a link to a file or folder in a pane opens it (a Herdr link

@@ -390,6 +390,12 @@ def link_path(url: str) -> str | None:
     return path
 
 
+def open_detached(path: str) -> None:
+    """Open a file or folder with the system's default application, without waiting. Raises OSError."""
+    subprocess.Popen([system_opener(), path], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                     stderr=subprocess.DEVNULL, start_new_session=True)
+
+
 def system_opener() -> str:
     """The program that opens a file with its default application: open on macOS, xdg-open elsewhere."""
     return "open" if sys.platform == "darwin" else "xdg-open"

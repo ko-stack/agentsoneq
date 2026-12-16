@@ -21,7 +21,7 @@ from . import theme as thememod
 from . import tick as tickmod
 from .board import Board
 from .collect import HerdrUnavailable, State, collect
-from .tools import Herdr, system_opener, vcs_status
+from .tools import Herdr, open_detached, vcs_status
 from .tree import Tree
 from .util import plain
 
@@ -271,8 +271,7 @@ class App:
         how = how or self.cfg["files"]["open_with"]
         if how == "system":
             try:
-                subprocess.Popen([system_opener(), path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                                 start_new_session=True)
+                open_detached(path)
                 return True
             except OSError as e:
                 self.message = f"could not open: {e}"

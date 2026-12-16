@@ -47,6 +47,13 @@ to `HELP` in `app.py` and to "Keys" in `docs/REFERENCE.md`; put the most useful 
 Add it to `MENU` and to `self.views` in `app.py`. A text-only view is a `Page`. A view needs
 `draw(scr)` and `key(scr, c, mouse) -> bool` and must not draw on the menu row (it gets a sub-window).
 
+### Change the window of its own or the icon
+The macOS app is `macos/Sources/main.swift`; it reads `app.json`, which `badge.update()` writes on every heartbeat,
+so a new value for the app goes into `badge.native_state()` (and a test in `OwnWindow`/`Badge`). Build and install it
+with `sh macos/build.sh` and open it from `~/Applications`; quit it with Cmd-Q, the agents run on. The Linux side is
+`desktop.py` (`TERMINALS`: a terminal that can give its window a class). The icon is drawn twice, `assets/icon.png`
+and `icon()` in `badge.js`: keep them the same picture.
+
 ### Support a Herdr theme that is missing
 Copy the palette from Herdr's `src/app/state.rs` into `theme._BUILTIN` (same token order as
 `theme.TOKENS`), add aliases if Herdr has them, and run `python3 tools/screenshot.py <name>` to look at it.
@@ -59,9 +66,10 @@ functions next to the Claude Code ones instead of adding conditions inside them.
 
 ## Before you are done
 
-1. `python3 -W error -m unittest discover -s tests` passes; you added a test for new logic.
+1. `python3 -W error -m unittest discover -s tests` passes (Python 3.11 or newer); you added a test for new logic.
 2. `bin/agentsoneq board --demo`: you looked at the change, in a dark and a light Herdr theme if it has color.
 3. No color literal and no pictograph went into a view.
 4. `docs/REFERENCE.md`, `docs/GUIDE.md` (if a user would do something differently), `config.example.toml`, `HELP` and `CHANGELOG.md` say what the program now does.
-5. If the look changed: `python3 tools/screenshot.py` and look at the pictures.
+5. If the look changed: `python3 tools/screenshot.py` and look at the pictures. If you changed `macos/`: `sh macos/build.sh`
+   builds without errors, and you opened the app.
 6. Tell the user what you ran and what you could not check (for example the real mouse in Herdr).

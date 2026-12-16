@@ -243,6 +243,19 @@ PLAIN_ACCENT = re.compile(r'^([ \t]*accent[ \t]*=[ \t]*")([^"]*)(".*)$', re.M)
 CUSTOM_HEAD = re.compile(r'^\[theme\.custom\][ \t]*$', re.M)
 
 
+def replace_config(path: Path, text: str, suffix: str) -> None:
+    """Write Herdr's config atomically. A symlinked config (dotfiles) stays a symlink: the file it points at is
+    replaced. The file keeps its permissions."""
+    path = path.resolve()
+    tmp = path.with_name(path.name + suffix)
+    tmp.write_text(text, encoding="utf-8")
+    try:
+        os.chmod(tmp, path.stat().st_mode & 0o7777)
+    except OSError:
+        pass
+    os.replace(tmp, path)
+
+
 def accent_text(text: str, color: str | None) -> str:
     """Herdr's config text with [theme.custom] accent set to color; None: back to the user's own accent."""
     m = ACCENT_LINE.search(text)
@@ -288,9 +301,7 @@ def set_accent(cfg: dict | None, color: str | None) -> bool:
         tomllib.loads(new)  # never leave Herdr with a config it cannot read
     except tomllib.TOMLDecodeError:
         return False
-    tmp = path.with_name(path.name + ".agentsoneq-accent.tmp")
-    tmp.write_text(new, encoding="utf-8")
-    os.replace(tmp, path)
+    replace_config(path, new, ".agentsoneq-accent.tmp")
     return True
 
 
@@ -312,7 +323,5 @@ def sync(cfg: dict | None = None) -> bool:
     backup = path.with_name(path.name + ".before-agentsoneq")
     if not backup.exists():
         backup.write_text(text, encoding="utf-8")
-    tmp = path.with_name(path.name + ".agentsoneq.tmp")
-    tmp.write_text(new, encoding="utf-8")
-    os.replace(tmp, path)
+    replace_config(path, new, ".agentsoneq.tmp")
     return True

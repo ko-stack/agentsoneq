@@ -17,6 +17,7 @@ from . import badge as badgemod
 from . import coord
 from . import tick as tickmod
 from .collect import HerdrUnavailable, collect, is_self
+from .here import focused_project, here_text  # noqa: F401  (also used by the tests)
 from .tools import Herdr
 from .util import counts_text, one_line, parse_eta, time_left
 
@@ -57,23 +58,6 @@ def cmd_theme(cfg, args) -> int:
     return 0
 
 
-def focused_project(cfg, snap: dict | None) -> str | None:
-    """The label of the focused workspace; None for the board's own workspace or when Herdr does not answer."""
-    if not snap:
-        return None
-    wid = snap.get("focused_workspace_id")
-    ws = next((w for w in snap.get("workspaces", []) if w.get("workspace_id") == wid), None)
-    if not ws or ws.get("label") == cfg["dock"]["label"]:
-        return None
-    return ws["label"].strip()
-
-
-def here_text(cfg, snap: dict | None) -> str:
-    """The focused project for the tab bar: its icon and its name; '' for the board's own workspace."""
-    label = focused_project(cfg, snap)
-    return f"{cfgmod.project_settings(cfg, label)['icon']} {label}" if label else ""
-
-
 def cmd_app(cfg, args) -> int:
     """Install the window of its own: AgentsOneQ.app on macOS, a desktop entry on Linux."""
     from . import desktop
@@ -81,15 +65,9 @@ def cmd_app(cfg, args) -> int:
 
 
 def cmd_here(cfg, args) -> int:
-    """One short line for Herdr's tab bar: which project the focused tab belongs to. With [theme] tab_accent the
-    active tab also takes the project's color. Reads only Herdr's snapshot, so it can run every second."""
-    from . import theme
-    herdr = Herdr(cfg["herdr_bin"])
-    snap = herdr.snapshot()
-    print(here_text(cfg, snap), flush=True)
-    if snap and cfg["theme"]["tab_accent"] and theme.set_accent(cfg, theme.project_accent(cfg, focused_project(cfg, snap))):
-        herdr.act("server", "reload-config")
-    return 0
+    """One short line for Herdr's tab bar: which project the focused tab belongs to (here.py)."""
+    from . import here
+    return here.run(cfg)
 
 
 def cmd_bar(cfg, args) -> int:
@@ -517,8 +495,7 @@ def cmd_doctor(cfg, args) -> int:
 
 def cmd_open_link(cfg, args) -> int:
     """Open the file or folder of a clicked file:// link: Herdr opens only web links by itself."""
-    import subprocess
-    from .tools import link_path, system_opener
+    from .tools import link_path, open_detached
     url = args.url or os.environ.get("HERDR_PLUGIN_CLICKED_URL", "")
     path = link_path(url)
     if not path:
@@ -527,8 +504,11 @@ def cmd_open_link(cfg, args) -> int:
     if not os.path.exists(path):
         print(f"no such file or folder: {path}", file=sys.stderr)
         return 1
-    subprocess.Popen([system_opener(), path], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                     stderr=subprocess.DEVNULL, start_new_session=True)
+    try:
+        open_detached(path)
+    except OSError as e:
+        print(f"could not open {path}: {e}", file=sys.stderr)
+        return 1
     return 0
 
 

@@ -1,6 +1,8 @@
 import copy
 import json
 import os
+import subprocess
+import sys
 import tempfile
 import time
 import unittest
@@ -1438,6 +1440,27 @@ class BoardView(unittest.TestCase):
 
 
 class Here(unittest.TestCase):
+    def test_a_symlinked_herdr_config_stays_a_symlink(self):
+        from agentsoneq import theme
+        with tempfile.TemporaryDirectory() as d:
+            real = Path(d) / "dotfiles" / "herdr.toml"
+            real.parent.mkdir()
+            real.write_text('[theme]\nname = "catppuccin"\n', encoding="utf-8")
+            os.chmod(real, 0o600)
+            link = Path(d) / "config.toml"
+            link.symlink_to(real)
+            self.assertTrue(theme.set_accent({"theme": {"herdr_config": str(link)}}, "#198b35"))
+            self.assertTrue(link.is_symlink())
+            self.assertIn('accent = "#198b35"', real.read_text(encoding="utf-8"))
+            self.assertEqual(real.stat().st_mode & 0o777, 0o600)
+
+    def test_here_runs_without_the_command_line_imports(self):
+        code = ("import sys; sys.argv = ['agentsoneq', 'here']; from agentsoneq import __main__ as m; "
+                "from agentsoneq import here; here.run = lambda cfg: 0; m.main(); print('agentsoneq.cli' in sys.modules)")
+        env = {**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parent.parent)}
+        out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, env=env)
+        self.assertEqual(out.stdout.strip(), "False", out.stderr)
+
     def test_the_tab_bar_names_the_focused_project(self):
         from agentsoneq.cli import here_text
         cfg = copy.deepcopy(cfgmod.DEFAULTS)

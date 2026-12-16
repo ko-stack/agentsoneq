@@ -28,16 +28,20 @@ never talks to an agent's provider. Python 3.11+, standard library only.
    agent hooks (Claude Code)  ->  agentsoneq hook  ->  coord.py + merge.py  ->  state files
 ```
 
-## Two ways it runs
+## How it runs
 
 | | Started by | Lives | Does |
 |---|---|---|---|
 | **The heartbeat** | Herdr's tab bar, every few seconds: `agentsoneq bar` | a fraction of a second | prints the counter, reports sidebar tokens, sends notifications, accounts time, checks watches, delivers queued prompts, tells an agent to go ahead with the default of a question nobody answered, keeps sidebar colors in step with the theme, writes the number for the Dock badge (macOS) |
+| **The project line** | Herdr's tab bar, every second: `agentsoneq here` | a few hundredths of a second | prints the focused tab's project; with `[theme] tab_accent` sets Herdr's accent to the project's color and has Herdr reload its config |
 | **The views** | you: `agentsoneq board` / `tree` (a pane, a popup, or the docked workspace) | as long as the pane | draws the board, tree, agents & skills, statistics, help |
 
 So the sidebar, notifications and the queue work while no board is open. Nothing runs as a daemon, with
-one exception the user turns on: the Dock badge (`[notify] badge`, macOS) is an application that stays open
-to hold a Dock icon. It only reads the file the heartbeat writes, and quits when the heartbeat stops.
+two exceptions the user turns on. The Dock badge (`[notify] badge`, macOS) is a script application that stays open
+to hold a Dock icon; it only reads the file the heartbeat writes, and quits when the heartbeat stops. The window of
+its own (`agentsoneq app install`, `macos/`) is a Swift application that runs Herdr's client in a terminal view and
+reads the count for its Dock icon from `app.json`; while it is installed the script application is not started.
+On Linux the window is a desktop entry (`desktop.py`) that starts Herdr in a terminal with a window class of its own.
 A third entry point, `agentsoneq hook`, is started by the agent itself on its hook events (see
 [Coordination](#coordination-between-agents)).
 
@@ -55,6 +59,8 @@ A third entry point, `agentsoneq hook`, is started by the agent itself on its ho
 | `theme.py` | Herdr's theme -> colors for the views and for the sidebar tokens |
 | `tick.py` | what the heartbeat does besides drawing: notifications, statistics, the prompt queue |
 | `marks.py` | background-job marks, and the locked JSON state files everything else uses |
+| `here.py` | `agentsoneq here`: the focused project for the tab bar and the tab accent; loaded without `cli.py` |
+| `desktop.py`, `macos/` | `agentsoneq app install`: the window of its own (a Linux desktop entry; AgentsOneQ.app, Swift) |
 | `badge.py`, `badge.js` | the Dock badge (macOS): the heartbeat's part, and the script application that holds the Dock icon |
 | `agentinfo.py` | what an agent is configured with (hooks, MCP servers, skills, subagents, permissions), read from the files Claude Code reads; the roster for "Agents & skills" |
 | `hooks.py`, `coord.py`, `merge.py` | coordination between agents that share files |
@@ -112,6 +118,11 @@ Herdr's config, and print one line for the tab bar. That shapes the design:
 - **Tokens expire** (`TTL_MS`, 45 s). If the heartbeat stops, the labels disappear instead of going stale.
 - **The tab-bar line has no styles**: Herdr strips them and draws it in its `overlay1` color. Hence
   words (`‼ 1 NEED YOU`), not color.
+- **The active tab's color is one global setting**, `[theme.custom] accent`. To give the tab the project's
+  color, `here` rewrites that one line (marked with a comment that keeps the user's own value) and has Herdr
+  reload its config; the board's own workspace gets the user's accent back.
+- **Links open through a link handler.** Herdr opens web links itself; `herdr-plugin.toml` registers a handler
+  for `file://` links that runs `agentsoneq open-link`.
 - **Menus cannot be extended.** Herdr's right-click menus and sidebar have no plugin entries, which is
   why everything interactive lives in the board's own menu bar.
 
@@ -139,6 +150,7 @@ agent hooks write at the same time.
 | `coord.json` | agents' tasks, announced paths, who read and changed which file |
 | `snapshots/` | a file as an agent last saw it, for three-way comparison |
 | `skills.json` | how far each transcript was read, and the skill found there |
+| `app.json` | for AgentsOneQ.app: the count, the time of the heartbeat, Herdr's path, the Terminal profile to copy |
 | `dock`, `python` | the docked workspace's id; the Python interpreter the launcher found |
 | `badge.json`, `badge-helper.json`, `agentsoneq.app` | the Dock badge: what its application reads (the count, the time of the heartbeat, the terminal to bring forward), the pid it wrote down, and the application itself, built on first use |
 
