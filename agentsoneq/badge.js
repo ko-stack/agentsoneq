@@ -42,63 +42,31 @@ function box(x, y, w, h, r, hex) {
     $.NSBezierPath.bezierPathWithRoundedRectXRadiusYRadius($.NSMakeRect(x, y, w, h), r, r).fill;
 }
 
-// The icon: the board in a terminal window (sidebar, tab bar, four columns of cards), the same picture as the
-// project's avatar. Drawn on a 512 grid from the top left, the way the avatar's SVG is, then fitted into the icon.
+// The icon: the board's four columns of cards, drawn on a 512 grid from the top left. Kept to the columns so
+// it still reads at Dock size.
 function icon() {
     var img = $.NSImage.alloc.initWithSize($.NSMakeSize(512, 512));
     img.lockFocus;
-    var s = 412 / 512, o = 50, k = 1;   // k: the window a bit larger than on the avatar, to fill the icon
-    function at(v) { return 256 + (v - 256) * k; }
+    var s = 412 / 512, o = 50;
     function paint(hex, a) {
         var n = parseInt(hex.slice(1), 16);
         $.NSColor.colorWithSRGBRedGreenBlueAlpha((n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255, a === undefined ? 1 : a).setFill;
     }
     function rect(x, y, w, h, r, hex, a) {
         paint(hex, a);
-        $.NSBezierPath.bezierPathWithRoundedRectXRadiusYRadius($.NSMakeRect(o + at(x) * s, o + (512 - at(y) - h * k) * s, w * k * s, h * k * s), r * k * s, r * k * s).fill;
+        $.NSBezierPath.bezierPathWithRoundedRectXRadiusYRadius($.NSMakeRect(o + x * s, o + (512 - y - h) * s, w * s, h * s), r * s, r * s).fill;
     }
-    function dot(cx, cy, r, hex) {
-        paint(hex);
-        $.NSBezierPath.bezierPathWithOvalInRect($.NSMakeRect(o + (at(cx) - r * k) * s, o + (512 - at(cy) - r * k) * s, 2 * r * k * s, 2 * r * k * s)).fill;
-    }
-    var X = 66, Y = 92, W = 380, H = 328, win = '#1e222a', line = '#5a6378';
-    rect(0, 0, 512, 512, 112, '#2b3040');
-    k = 1.16;
-    rect(X - 2, Y - 2, W + 4, H + 4, 22, line);
-    rect(X, Y, W, H, 20, win);
-    rect(X, Y, W, 32, 20, '#12151a');
-    rect(X, Y + 16, W, 16, 0, '#12151a');
-    ['#ff5f57', '#febc2e', '#28c840'].forEach(function (c, i) { dot(X + 24 + i * 20, Y + 16, 6.5, c); });
-    var sy = Y + 32, side = 92;
-    rect(X + side, sy, 3, H - 32, 0, line);
-    dot(X + 20, sy + 24, 10, '#ff9a3c');
-    rect(X + 36, sy + 19, 44, 10, 5, '#ff9a3c');
-    ['#4aa8ff', '#5fe36a', '#d27bff', '#ffc93c', '#2fd6d0'].forEach(function (c, i) {
-        var y = sy + 60 + i * 30;
-        dot(X + 20, y, 8.5, c);
-        rect(X + 36, y - 5, [38, 30, 34, 44, 32][i], 10, 5, c);
-    });
-    rect(X + 8, sy + 204, side - 16, 3, 0, line);
-    [['#d27bff', '#ff5468'], ['#4aa8ff', '#5fe36a']].forEach(function (p, i) {
-        var y = sy + 226 + i * 34;
-        dot(X + 20, y, 8.5, p[0]);
-        rect(X + 36, y - 6, 40, 9, 4.5, p[0]);
-        rect(X + 36, y + 7, 30, 7, 3.5, p[1]);
-    });
-    var mx = X + side + 3;
-    rect(mx + 12, sy + 8, 26, 18, 4, '#4aa8ff');
-    var x = X + W - 16;
-    [['#ff5468', 34], ['#5fe36a', 30], ['#ffc93c', 26]].forEach(function (p) { rect(x - p[1], sy + 12, p[1], 10, 5, p[0]); x -= p[1] + 8; });
-    var bx = mx + 14, cw = (X + W - 14 - bx - 30) / 4, by = sy + 38;
+    var bg = '#2b3040', M = 52, gap = 14, cw = (512 - 2 * M - 3 * gap) / 4, top = 62, ch = 84, step = 94;
+    rect(0, 0, 512, 512, 112, bg);
     [['#ff5468', 2], ['#5fe36a', 4], ['#ffc93c', 3], ['#9aa3b8', 1]].forEach(function (p, i) {
-        var cx = bx + i * (cw + 10);
-        rect(cx, by, cw, 9, 4.5, p[0]);
-        for (var k = 0; k < p[1]; k++) {
-            var y = by + 20 + k * 56;
-            rect(cx, y, cw, 47, 8, p[0]);
-            rect(cx + 8, y + 10, cw - 22, 7, 3.5, win, 0.75);
-            rect(cx + 8, y + 24, cw - 16, 5, 2.5, win, 0.4);
-            rect(cx + 8, y + 34, cw - 30, 5, 2.5, win, 0.4);
+        var x = M + i * (cw + gap);
+        rect(x, top, cw, 16, 8, p[0]);
+        for (var j = 0; j < p[1]; j++) {
+            var y = top + 30 + j * step;
+            rect(x, y, cw, ch, 14, p[0]);
+            rect(x + 12, y + 18, cw - 34, 12, 6, bg, 0.8);
+            rect(x + 12, y + 42, cw - 24, 9, 4.5, bg, 0.4);
+            rect(x + 12, y + 59, cw - 44, 9, 4.5, bg, 0.4);
         }
     });
     img.unlockFocus;
