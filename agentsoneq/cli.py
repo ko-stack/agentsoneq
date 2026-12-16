@@ -548,7 +548,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--no-tick", action="store_true", help="no notifications, time accounting or queue delivery")
     p = sub.add_parser("app", help="a window of its own for Herdr, with the AgentsOneQ icon (macOS: an app; Linux: a desktop entry)")
     p.add_argument("action", choices=["install"])
-    sub.add_parser("here", help="the focused project with a dot in its color, for Herdr's tab bar")
+    sub.add_parser("here", help="the project of the focused tab, for Herdr's tab bar")
     p = sub.add_parser("queue", help="queue a prompt for an agent; it is sent when the agent is free")
     p.add_argument("target", nargs="?", help="agent name or pane id")
     p.add_argument("text", nargs="*", help="the prompt")

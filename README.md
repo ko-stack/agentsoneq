@@ -6,6 +6,10 @@
 file are fitted together instead of overwriting each other, and one board shows you who needs you.
 It runs in the terminal, as an add-on for [Herdr](https://herdr.dev): no web app, no server, no account.
 
+Claude Code stays as it is: you start your sessions, type to them and use them the way you always have.
+AgentsOneQ works beside them and makes running many at once easier. It reads what Herdr and the agents
+already show, and its hooks are a few entries in Claude Code's settings, written with a backup.
+
 ![AgentsOneQ in Herdr with a dark theme: the sidebar with projects and agents, and the board with its four columns](docs/screenshot-one-dark.png)
 
 <sub>Colors follow your Herdr theme (here one-dark). Made-up agents. The board is the program's own output (`agentsoneq board --demo`); Herdr's sidebar
@@ -55,10 +59,13 @@ AgentsOneQ gives them that, and gives you the overview:
 - **See how long it will take**: an agent can say when it expects to be done (`agentsoneq eta`),
   and its card counts down: `~25 min left`, or `overdue 4 min`.
 - **Find out where the time goes**: how long agents worked and how long they sat waiting for you.
-- **A window of its own** (`agentsoneq app install`): Herdr in an AgentsOneQ window, apart from your terminal;
-  on macOS an app whose Dock icon carries the number of agents that need you, on Linux a desktop entry.
-- **See the count from any application** (macOS): a Dock icon with the number of agents that need you;
-  a click takes you to Herdr.
+- **Open files from what an agent writes**: Ctrl-click a file or folder link in a pane and it opens in
+  its default app. [Setup](docs/REFERENCE.md#clickable-file-links).
+- **Know which project you are in**: the tab bar names the project of the focused tab, and the active tab
+  can take the project's color.
+- **A window of its own** (`agentsoneq app install`): Herdr in an AgentsOneQ window, apart from your terminal,
+  so you can close the terminal and the agents run on. On macOS an app whose Dock icon carries the number
+  of agents that need you; on Linux a desktop entry.
 
 It works with your agents as they are. For better feedback (questions on the card, estimates, waiting
 without polling) the agents have to report it themselves: paste the short block from
@@ -91,12 +98,14 @@ agentsoneq dock                                # the board gets its own workspac
 
 The command has a short name too: `aoq` runs the same program (`aoq board`, `aoq claims`).
 
-Then add the counter to Herdr's tab bar in `~/.config/herdr/config.toml`. This one line is also what
-keeps the sidebar labels, notifications and the prompt queue alive:
+Then add the counter to Herdr's tab bar in `~/.config/herdr/config.toml`. The `bar` line is also what
+keeps the sidebar labels, notifications and the prompt queue alive; the `here` line names the project of
+the focused tab:
 
 ```toml
 [ui]
 tab_bar_right = [
+  { type = "command", command = "/home/you/agentsoneq/bin/agentsoneq here", interval_seconds = 1, timeout_seconds = 3 },
   { type = "command", command = "/home/you/agentsoneq/bin/agentsoneq bar", interval_seconds = 10, timeout_seconds = 10 },
 ]
 ```
@@ -111,6 +120,16 @@ agentsoneq hooks install --user      # or, for one project only: cd your-project
 It adds hook entries to Claude Code's settings (a backup is written next to the file); restart running agents
 to pick them up. Without the hooks the board still works, reading each agent's screen, which is less reliable.
 An agent you start from the board gets the hooks for that run even if you installed nothing.
+
+Optional, the same command on macOS and Linux:
+
+```sh
+agentsoneq app install    # a window of its own; macOS: needs Xcode or its command line tools (xcode-select --install)
+                          # Linux: uses Ghostty, kitty, WezTerm, Alacritty, foot or xterm, whichever is installed
+```
+
+For clickable file links, set `"FORCE_HYPERLINK": "1"` in the `env` block of `~/.claude/settings.json`
+([why](docs/REFERENCE.md#clickable-file-links)).
 
 That is a working setup. The [user guide](docs/GUIDE.md) continues from here: project colors and
 groups, the sidebar rows, and how to use each view.
@@ -151,7 +170,7 @@ own agent for what you miss: "add a column for agents that are in review", "reco
 permission dialog". It will know where things go and what not to break.
 
 ```sh
-python3 -W error -m unittest discover -s tests
+python3 -W error -m unittest discover -s tests    # Python 3.11 or newer
 ```
 
 ## License
