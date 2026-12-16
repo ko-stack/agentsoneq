@@ -1,0 +1,21 @@
+name: macos
+
+# macOS runners often get no machine for a quarter of an hour and the run is cancelled, so the macOS
+# tests run on a release tag or by hand (Actions > macos > Run workflow), not on every push.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: python -W error -m unittest discover -s tests
