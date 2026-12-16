@@ -1,6 +1,6 @@
 id = "agentsoneq"
 name = "AgentsOneQ"
-version = "1.0.0"
+version = "1.1.0"
 min_herdr_version = "0.9.5"
 description = "Several agents in one working copy: a board of who needs you, shared tasks and edits that do not collide, plus each project's files"
 platforms = ["linux", "macos"]
